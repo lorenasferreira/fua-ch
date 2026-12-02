@@ -1,0 +1,21 @@
+:root {
+  --green: #0b3d2e;
+  --orange: #e76f2e;
+  --yellow: #f4b400;
+  --pink: #f6a6b8;
+  --cream: #faf7f0;
+  --leaf: #496052;
+  --line: #c9d0c2;
+  --display: 'Fraunces Variable', Georgia, serif;
+  --body: 'Montserrat Variable', Arial, sans-serif;
+  --gutter: clamp(1.4rem, 5vw, 5rem);
+  --max-width: 91rem;
+  --orange-ink: #a94419;
+  --orange-tint: #ffd0aa;
+  --green-hover: #215442;
+  --green-line: #0b3d2e60;
+  --green-line-subtle: #0b3d2e24;
+  --backdrop: #0b3d2eb8;
+  --radius-pill: 10rem;
+  --radius-card: 1rem;
+}

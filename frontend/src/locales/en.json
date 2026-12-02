@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "title": "Fuá — Connect. Belong. Thrive.",
+    "description": "Building bridges for a more inclusive Zürich."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "events": "Events",
+    "get-involved": "Get Involved",
+    "contact": "Contact",
+    "donate": "Donate",
+    "skip": "Skip to content",
+    "primary": "Main navigation",
+    "footer": "Footer navigation",
+    "language": "Website language",
+    "brand": "Fuá home",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "hero": {
+    "label": "Community in Zürich",
+    "first": "Connect.",
+    "second": "Belong.",
+    "third": "Thrive.",
+    "join": "Get involved",
+    "events": "Explore events",
+    "alt": "Friends laughing together around an outdoor lunch table",
+    "caption": "Illustrative photography"
+  },
+  "about": {
+    "label": "About Fuá",
+    "first": "A place to",
+    "second": "belong.",
+    "intro": "Fuá is a community organization in Zürich. We want to make it easier for people from different backgrounds to meet, feel at home and take part in the life of the city.",
+    "more": "Learn more",
+    "details": "Shared meals, creative workshops and cultural gatherings are a few ideas for bringing people together.",
+    "note": "Introduction pending approval"
+  },
+  "events": {
+    "label": "What’s on",
+    "title": "Upcoming events",
+    "seeAll": "View all events",
+    "note": "Event ideas · Illustrative photography",
+    "date": "Date to be confirmed",
+    "view": "View event",
+    "viewNamed": "View event: {{title}}",
+    "examples": "Event ideas",
+    "details": "These are ideas for possible events. Dates are pending confirmation.",
+    "example": "Event idea · {{category}}",
+    "community-table": {
+      "category": "Community gatherings",
+      "title": "Around the community table",
+      "description": "Imagine a shared table where neighbours can bring a dish, swap stories and get to know one another."
+    },
+    "making-together": {
+      "category": "Workshops",
+      "title": "Making together",
+      "description": "An idea for a hands-on creative workshop where people can try a new craft and share what they make."
+    },
+    "many-voices": {
+      "category": "Cultural events",
+      "title": "Many voices, one city",
+      "description": "An idea for an evening of music and storytelling that makes space for the many cultures of Zürich."
+    }
+  },
+  "involved": {
+    "first": "Find your",
+    "second": "place.",
+    "note": "Possible ways to take part",
+    "community": {
+      "title": "Join the community",
+      "description": "Meet more of your neighbours and help shape the kinds of gatherings you’d like to see."
+    },
+    "volunteer": {
+      "title": "Volunteer",
+      "description": "Bring your time, ideas or skills to help make community activities possible."
+    },
+    "partner": {
+      "title": "Become a partner",
+      "description": "Explore what we could do together with local groups and organizations."
+    }
+  },
+  "donate": {
+    "label": "Support Fuá",
+    "title": "Make a difference.",
+    "description": "Help create more opportunities for people to meet, connect and feel at home in Zürich.",
+    "note": "Donation details pending confirmation",
+    "details": "Donation information will be available once confirmed."
+  },
+  "footer": {
+    "explore": "Explore",
+    "location": "Zürich, Switzerland",
+    "contactPending": "Contact details to be confirmed",
+    "socialPending": "Social media links to be confirmed",
+    "credit": "Developed by {{name}}"
+  }
+}

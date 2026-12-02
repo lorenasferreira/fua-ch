@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.DS_Store
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.local
+.npmrc
+
+# Client references retained locally
+/brand-identity.jpeg
+/screenshots/
+/client-references/
+
+# Local tooling
+coverage/
+.vite/
+*.log

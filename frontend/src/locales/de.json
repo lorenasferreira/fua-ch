@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "title": "Fuá — Begegnen. Ankommen. Aufblühen.",
+    "description": "Brücken bauen für ein Zürich, in dem alle dazugehören."
+  },
+  "nav": {
+    "home": "Startseite",
+    "about": "Über uns",
+    "events": "Veranstaltungen",
+    "get-involved": "Mitmachen",
+    "contact": "Kontakt",
+    "donate": "Spenden",
+    "skip": "Zum Inhalt springen",
+    "primary": "Hauptnavigation",
+    "footer": "Navigation in der Fusszeile",
+    "language": "Sprache der Website",
+    "brand": "Fuá – Startseite",
+    "menu": "Menü",
+    "close": "Schliessen"
+  },
+  "hero": {
+    "label": "Gemeinschaft in Zürich",
+    "first": "Begegnen.",
+    "second": "Ankommen.",
+    "third": "Aufblühen.",
+    "join": "Mitmachen",
+    "events": "Veranstaltungen entdecken",
+    "alt": "Eine Gruppe lacht beim gemeinsamen Mittagessen im Freien",
+    "caption": "Beispielfoto"
+  },
+  "about": {
+    "label": "Über Fuá",
+    "first": "Ein Ort zum",
+    "second": "Ankommen.",
+    "intro": "Fuá ist eine Gemeinschaftsorganisation in Zürich. Wir möchten Menschen mit unterschiedlichen Hintergründen dabei unterstützen, sich kennenzulernen, sich hier zu Hause zu fühlen und am Stadtleben teilzunehmen.",
+    "more": "Mehr erfahren",
+    "details": "Gemeinsame Mahlzeiten, kreative Workshops und kulturelle Treffen sind einige Ideen, um Menschen zusammenzubringen.",
+    "note": "Einführung wartet auf Freigabe"
+  },
+  "events": {
+    "label": "Was läuft",
+    "title": "Kommende Veranstaltungen",
+    "seeAll": "Alle Veranstaltungen ansehen",
+    "note": "Veranstaltungsideen · Beispielfotos",
+    "date": "Termin noch offen",
+    "view": "Veranstaltung ansehen",
+    "viewNamed": "Veranstaltung ansehen: {{title}}",
+    "examples": "Veranstaltungsideen",
+    "details": "Das sind Ideen für mögliche Veranstaltungen. Die Termine stehen noch nicht fest.",
+    "example": "Veranstaltungsidee · {{category}}",
+    "community-table": {
+      "category": "Nachbarschaftstreffen",
+      "title": "Gemeinsam am Tisch",
+      "description": "Stell dir einen gemeinsamen Tisch vor, an dem Menschen aus der Nachbarschaft etwas zu essen mitbringen, Geschichten erzählen und sich kennenlernen."
+    },
+    "making-together": {
+      "category": "Workshops",
+      "title": "Gemeinsam kreativ",
+      "description": "Eine Idee für einen kreativen Workshop, in dem alle ein Handwerk ausprobieren und ihre Werke miteinander teilen können."
+    },
+    "many-voices": {
+      "category": "Kulturveranstaltungen",
+      "title": "Viele Stimmen, eine Stadt",
+      "description": "Eine Idee für einen Abend mit Musik und Geschichten, der den vielen Kulturen Zürichs Raum gibt."
+    }
+  },
+  "involved": {
+    "first": "Finde deinen",
+    "second": "Platz.",
+    "note": "Möglichkeiten zum Mitmachen",
+    "community": {
+      "title": "Teil der Gemeinschaft werden",
+      "description": "Lerne Menschen aus deiner Nachbarschaft kennen und gestalte die Treffen mit, die du dir wünschst."
+    },
+    "volunteer": {
+      "title": "Freiwillig mithelfen",
+      "description": "Bring deine Zeit, deine Ideen oder deine Fähigkeiten ein, um gemeinsame Aktivitäten zu ermöglichen."
+    },
+    "partner": {
+      "title": "Eine Partnerschaft eingehen",
+      "description": "Entdecke, was wir mit lokalen Gruppen und Organisationen auf die Beine stellen könnten."
+    }
+  },
+  "donate": {
+    "label": "Fuá unterstützen",
+    "title": "Bewirke etwas.",
+    "description": "Hilf mit, mehr Gelegenheiten zu schaffen, damit Menschen in Zürich einander begegnen, Kontakte knüpfen und sich zu Hause fühlen können.",
+    "note": "Spendeninformationen folgen",
+    "details": "Die Informationen zum Spenden werden veröffentlicht, sobald sie bestätigt sind."
+  },
+  "footer": {
+    "explore": "Entdecken",
+    "location": "Zürich, Schweiz",
+    "contactPending": "Kontaktdaten folgen",
+    "socialPending": "Social-Media-Links folgen",
+    "credit": "Entwickelt von {{name}}"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "title": "Fuá — Se rencontrer. Trouver sa place. S’épanouir.",
+    "description": "Tisser des liens pour un Zurich plus inclusif."
+  },
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "events": "Événements",
+    "get-involved": "Participer",
+    "contact": "Contact",
+    "donate": "Faire un don",
+    "skip": "Aller au contenu",
+    "primary": "Navigation principale",
+    "footer": "Navigation de pied de page",
+    "language": "Langue du site",
+    "brand": "Fuá – Accueil",
+    "menu": "Menu",
+    "close": "Fermer"
+  },
+  "hero": {
+    "label": "Une communauté à Zurich",
+    "first": "Se rencontrer.",
+    "second": "Trouver sa place.",
+    "third": "S’épanouir.",
+    "join": "Participer",
+    "events": "Découvrir les événements",
+    "alt": "Des amis rient autour d’un déjeuner en plein air",
+    "caption": "Photo d’illustration"
+  },
+  "about": {
+    "label": "À propos de Fuá",
+    "first": "Un lieu pour",
+    "second": "trouver sa place.",
+    "intro": "Fuá est une organisation communautaire à Zurich. Nous souhaitons aider les personnes de tous horizons à se rencontrer, à se sentir chez elles et à participer à la vie de la ville.",
+    "more": "En savoir plus",
+    "details": "Des repas partagés, des ateliers créatifs et des rencontres culturelles sont autant d’idées pour réunir les gens.",
+    "note": "Présentation en attente de validation"
+  },
+  "events": {
+    "label": "À découvrir",
+    "title": "Événements à venir",
+    "seeAll": "Voir tous les événements",
+    "note": "Idées d’événements · Photos d’illustration",
+    "date": "Date à confirmer",
+    "view": "Voir l’événement",
+    "viewNamed": "Voir l’événement : {{title}}",
+    "examples": "Idées d’événements",
+    "details": "Ce sont des idées d’événements. Les dates restent à confirmer.",
+    "example": "Idée d’événement · {{category}}",
+    "community-table": {
+      "category": "Rencontres de quartier",
+      "title": "Autour d’une table commune",
+      "description": "Imaginez une table où les gens du quartier apportent un plat, partagent des histoires et apprennent à se connaître."
+    },
+    "making-together": {
+      "category": "Ateliers",
+      "title": "Créer ensemble",
+      "description": "Une idée d’atelier créatif pour découvrir une technique artisanale et partager ses créations."
+    },
+    "many-voices": {
+      "category": "Événements culturels",
+      "title": "Plusieurs voix, une ville",
+      "description": "Une idée de soirée de musique et de récits qui fait place aux nombreuses cultures de Zurich."
+    }
+  },
+  "involved": {
+    "first": "Trouvez",
+    "second": "votre place.",
+    "note": "Des pistes pour participer",
+    "community": {
+      "title": "Rejoindre la communauté",
+      "description": "Rencontrez les gens de votre quartier et contribuez à organiser les rencontres qui vous tiennent à cœur."
+    },
+    "volunteer": {
+      "title": "Devenir bénévole",
+      "description": "Offrez de votre temps, partagez vos idées ou vos compétences pour faire vivre des activités collectives."
+    },
+    "partner": {
+      "title": "Devenir partenaire",
+      "description": "Imaginons ce que nous pourrions faire avec les groupes et les organisations du quartier."
+    }
+  },
+  "donate": {
+    "label": "Soutenir Fuá",
+    "title": "Faites la différence.",
+    "description": "Aidez à créer des occasions de se rencontrer, de tisser des liens et de se sentir chez soi à Zurich.",
+    "note": "Modalités de don à confirmer",
+    "details": "Les informations sur les dons seront disponibles une fois confirmées."
+  },
+  "footer": {
+    "explore": "Découvrir",
+    "location": "Zurich, Suisse",
+    "contactPending": "Coordonnées à confirmer",
+    "socialPending": "Liens vers les réseaux sociaux à confirmer",
+    "credit": "Développé par {{name}}"
+  }
+}
