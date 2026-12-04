@@ -24,7 +24,7 @@ function Brand({ footer = false }) {
   )
 }
 
-export function Header({ page }) {
+export function Header({ page, ref }) {
   const { t, i18n } = useTranslation()
   const [expanded, setExpanded] = useState(false)
   const toggle = useRef(null)
@@ -63,7 +63,7 @@ export function Header({ page }) {
   }, [expanded])
 
   return (
-    <header className={styles.header}>
+    <header ref={ref} className={styles.header}>
       <a className={styles.skip} href="#main">{t('nav.skip')}</a>
       <div className={`wrap ${styles.headerInner}`}>
         <Brand />
@@ -93,7 +93,7 @@ export function Header({ page }) {
 function Hero() {
   const { t } = useTranslation()
   return (
-    <section className={`wrap ${styles.hero}`} aria-labelledby="hero-title">
+    <section className={`wrap ${styles.hero}`} aria-labelledby="hero-title" data-reveal>
       <div className={styles.heroCopy}>
         <p className={styles.eyebrow}><span className={styles.dot} /> {t('hero.label')}</p>
         <h1 id="hero-title"><span>{t('hero.first')}</span>{' '}<span>{t('hero.second')}</span>{' '}<span>{t('hero.third')}</span></h1>
@@ -105,8 +105,10 @@ function Hero() {
       </div>
       <figure className={styles.heroFigure}>
         <div className={styles.heroFrame}>
-          <img src={imagePath('community-hero.webp')} width="1120" height="840" fetchPriority="high"
-            alt={t('hero.alt')} />
+          <div className={styles.heroPhoto}>
+            <img src={imagePath('community-hero.webp')} width="1120" height="840" fetchPriority="high"
+              alt={t('hero.alt')} />
+          </div>
           <Rays className={styles.heroRays} />
         </div>
       </figure>
@@ -118,7 +120,7 @@ function About() {
   const { t } = useTranslation()
   return (
     <section id="about" className={styles.about} aria-labelledby="about-title">
-      <div className={`wrap ${styles.aboutInner}`}>
+      <div className={`wrap ${styles.aboutInner}`} data-reveal>
         <div>
           <p className={styles.eyebrow}>{t('about.label')}</p>
           <h2 id="about-title">{t('about.first')} <br className={styles.desktopBreak} />{t('about.second')}</h2>
@@ -136,7 +138,7 @@ function About() {
 function EventCard({ event, onView }) {
   const { t } = useTranslation()
   return (
-    <article className={styles.eventCard}>
+    <article className={styles.eventCard} data-reveal>
       <div className={styles.eventImage}>
         <img src={imagePath(event.image)} width="680" height="454" loading="lazy" decoding="async" alt="" />
         <span className={styles.category} data-color={event.color}>{t(`events.${event.id}.category`)}</span>
@@ -156,7 +158,7 @@ function Events({ onView }) {
   const { t } = useTranslation()
   return (
     <section id="events" className={`wrap ${styles.events}`} aria-labelledby="events-title">
-      <div className={styles.sectionHead}>
+      <div className={styles.sectionHead} data-reveal>
         <div>
           <p className={styles.eyebrow}><span className={styles.dot} /> {t('events.label')}</p>
           <h2 id="events-title">{t('events.title')}</h2>
@@ -174,7 +176,7 @@ function GetInvolved() {
   const { t } = useTranslation()
   return (
     <section id="get-involved" className={styles.involved} aria-labelledby="involved-title">
-      <div className={`wrap ${styles.involvedInner}`}>
+      <div className={`wrap ${styles.involvedInner}`} data-reveal>
         <div>
           <p className={styles.eyebrow}>{t('hero.join')}</p>
           <h2 id="involved-title">{t('involved.first')} <br className={styles.desktopBreak} />{t('involved.second')}</h2>
@@ -196,7 +198,7 @@ function Donation() {
   const { t } = useTranslation()
   return (
     <section className={styles.donation} id="donate" aria-labelledby="donation-title">
-      <div className={`wrap ${styles.donationInner}`}>
+      <div className={`wrap ${styles.donationInner}`} data-reveal>
         <p className={styles.eyebrow}><span className={styles.dot} /> {t('donate.label')}</p>
         <h2 id="donation-title">{t('donate.title')}</h2>
         <p>{t('donate.description')}</p>
@@ -207,7 +209,7 @@ function Donation() {
   )
 }
 
-export function Footer({ page }) {
+export function Footer({ page, endRef }) {
   const { t } = useTranslation()
   return (
     <footer id="contact" className={styles.footer}>
@@ -226,7 +228,7 @@ export function Footer({ page }) {
           {publicDetails.email && <a className={styles.footerEmail} href={`mailto:${publicDetails.email}`}>{publicDetails.email}</a>}
         </div>
       </div>
-      <div className={`wrap ${styles.footerBottom}`}>
+      <div ref={endRef} className={`wrap ${styles.footerBottom}`}>
         <span>Fuá · {t('footer.location')}</span><a href="https://lorenaferreira.dev">{t('footer.credit', { name: 'Lorena Ferreira' })}</a>
       </div>
     </footer>

@@ -37,3 +37,11 @@ The brand board cites Cooper as a display reference and Montserrat for body text
 - Pill buttons use solid green, outline or yellow treatments. Standalone text actions pair a decorative arrow with a hover underline and a visible focus ring.
 - Home event cards pair a photograph and category with a title, date and detail link. The Events and Donate pages use localized availability text until their external destinations are confirmed. The language selector uses native keyboard behavior with a custom globe and inset chevron.
 - Colored section backgrounds, curved edges and the ray motif carry the identity through the page.
+
+## Motion and interaction
+
+- The cream header sticks at the top in its original flow. The document uses its measured height as scroll padding so anchor targets clear the header. On short mobile screens the open navigation panel can scroll within the available height.
+- The circular back-to-top control uses Fuá Green and Swiss Cream. It appears after the visitor scrolls past 60% of the viewport height, capped at 480px. It clears mobile safe areas and yields to the open mobile menu and footer credits. Activation returns focus to the header wordmark and follows the document’s scroll behavior.
+- Reveal an editorial section once on entering the viewport with a 380ms fade and 8px upward movement. Animate opacity and transforms only. Keep the default state fully visible and clear the animation when focus enters a section.
+- On devices with a fine pointer and hover, allow the hero and event photographs to scale to 103.5% with a slight upward movement. Keep the original crop, proportions and clipped frame.
+- With reduced motion enabled, the viewport moves instantly and the section reveals and photo transforms are disabled. Preserve visible focus indicators and translate accessible labels into English, German and French.

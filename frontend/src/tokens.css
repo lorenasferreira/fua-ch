@@ -18,4 +18,13 @@
   --backdrop: #0b3d2eb8;
   --radius-pill: 10rem;
   --radius-card: 1rem;
+  --header-min-height: 5.55rem;
+  --sticky-header-height: calc(var(--header-min-height) + 1px);
+  --motion-ease-out: cubic-bezier(.2, .65, .3, 1);
+  --motion-reveal-duration: .38s;
+  --motion-photo-duration: .35s;
+}
+
+@media (max-width: 920px) {
+  :root { --header-min-height: 4.65rem; }
 }

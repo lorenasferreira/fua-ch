@@ -7,7 +7,7 @@ import styles from './Pages.module.css'
 function Intro({ page, children }) {
   const { t } = useTranslation()
   return (
-    <header className={styles.intro}>
+    <header className={styles.intro} data-reveal>
       <p className={styles.label}>{t(`nav.${page}`)}</p>
       <h1>{t(`pages.${page}.title`)}</h1>
       <p className={styles.lead}>{t(`pages.${page}.intro`)}</p>
@@ -24,7 +24,7 @@ function About() {
         <div className={`wrap ${styles.aboutHeading}`}><Intro page="about" /><Rays className={styles.aboutRays} /></div>
       </div>
       <div className={`wrap ${styles.aboutBody}`}>
-        <div className={styles.purpose}>
+        <div className={styles.purpose} data-reveal>
           {['mission', 'vision'].map((item) => (
             <section key={item}>
               <h2>{t(`pages.about.${item}.title`)}</h2>
@@ -32,13 +32,13 @@ function About() {
             </section>
           ))}
         </div>
-        <section className={styles.values}>
+        <section className={styles.values} data-reveal>
           <h2>{t('pages.about.values')}</h2>
           <ul>{['community', 'dialogue', 'diversity', 'inclusion'].map((value) => (
             <li key={value}>{t(`pages.about.${value}`)}</li>
           ))}</ul>
         </section>
-        <section className={styles.team}>
+        <section className={styles.team} data-reveal>
           <h2>{t('pages.about.team.title')}</h2>
           <p>{t('pages.about.team.body')}</p>
         </section>
@@ -52,7 +52,7 @@ function Events() {
   return (
     <div className={`wrap ${styles.eventsPage}`}>
       <Intro page="events" />
-      <section className={styles.agenda}>
+      <section className={styles.agenda} data-reveal>
         <h2>{t('events.title')}</h2>
         <div>
           {publicDetails.eventsUrl
@@ -75,7 +75,7 @@ function GetInvolved() {
         </Intro>
         <div className={styles.involvedRows}>
           {waysToJoin.map((way) => (
-            <section key={way}>
+            <section key={way} data-reveal>
               <h2>{t(`involved.${way}.title`)}</h2>
               <p>{t(`involved.${way}.description`)}</p>
             </section>
@@ -99,7 +99,7 @@ function Donate() {
     <div className={styles.donate}>
       <div className={`wrap ${styles.donateLayout}`}>
         <Intro page="donate"><Rays className={styles.donateRays} /></Intro>
-        <section className={styles.donationPanel}>
+        <section className={styles.donationPanel} data-reveal>
           <h2>{t('pages.donate.methods')}</h2>
           {availableMethods.length ? (
             <ul>{availableMethods.map(([key, label]) => (
@@ -117,7 +117,7 @@ function Contact() {
   return (
     <div className={`wrap ${styles.contact}`}>
       <Intro page="contact" />
-      <section className={styles.contactPanel}>
+      <section className={styles.contactPanel} data-reveal>
         <h2>{t('pages.contact.email')}</h2>
         {publicDetails.email
           ? <a className="button" href={`mailto:${publicDetails.email}`}>{publicDetails.email}</a>
@@ -132,7 +132,7 @@ function Contact() {
 function NotFound() {
   const { t } = useTranslation()
   return (
-    <div className={`wrap ${styles.notFound}`}>
+    <div className={`wrap ${styles.notFound}`} data-reveal>
       <p className={styles.label}>404</p>
       <h1>{t('pages.notFound.title')}</h1>
       <p className={styles.lead}>{t('pages.notFound.intro')}</p>
