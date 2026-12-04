@@ -25,29 +25,23 @@
     "third": "S’épanouir.",
     "join": "Participer",
     "events": "Découvrir les événements",
-    "alt": "Des amis rient autour d’un déjeuner en plein air",
-    "caption": "Photo d’illustration"
+    "alt": "Des amis rient autour d’un déjeuner en plein air"
   },
   "about": {
     "label": "À propos de Fuá",
     "first": "Un lieu pour",
     "second": "trouver sa place.",
     "intro": "Fuá est une organisation communautaire à Zurich. Nous souhaitons aider les personnes de tous horizons à se rencontrer, à se sentir chez elles et à participer à la vie de la ville.",
-    "more": "En savoir plus",
-    "details": "Des repas partagés, des ateliers créatifs et des rencontres culturelles sont autant d’idées pour réunir les gens.",
-    "note": "Présentation en attente de validation"
+    "more": "En savoir plus"
   },
   "events": {
     "label": "À découvrir",
     "title": "Événements à venir",
     "seeAll": "Voir tous les événements",
-    "note": "Idées d’événements · Photos d’illustration",
+    "empty": "Aucun événement à venir n’est annoncé pour le moment.",
     "date": "Date à confirmer",
     "view": "Voir l’événement",
     "viewNamed": "Voir l’événement : {{title}}",
-    "examples": "Idées d’événements",
-    "details": "Ce sont des idées d’événements. Les dates restent à confirmer.",
-    "example": "Idée d’événement · {{category}}",
     "community-table": {
       "category": "Rencontres de quartier",
       "title": "Autour d’une table commune",
@@ -67,7 +61,6 @@
   "involved": {
     "first": "Trouvez",
     "second": "votre place.",
-    "note": "Des pistes pour participer",
     "community": {
       "title": "Rejoindre la communauté",
       "description": "Rencontrez les gens de votre quartier et contribuez à organiser les rencontres qui vous tiennent à cœur."
@@ -85,14 +78,64 @@
     "label": "Soutenir Fuá",
     "title": "Faites la différence.",
     "description": "Aidez à créer des occasions de se rencontrer, de tisser des liens et de se sentir chez soi à Zurich.",
-    "note": "Modalités de don à confirmer",
-    "details": "Les informations sur les dons seront disponibles une fois confirmées."
+    "learn": "Découvrir comment nous soutenir"
   },
   "footer": {
     "explore": "Découvrir",
     "location": "Zurich, Suisse",
-    "contactPending": "Coordonnées à confirmer",
-    "socialPending": "Liens vers les réseaux sociaux à confirmer",
     "credit": "Développé par {{name}}"
+  },
+  "pages": {
+    "about": {
+      "title": "Une place pour chacun.",
+      "intro": "Fuá défend une idée simple : à Zurich, il devrait être plus facile de faire des rencontres, de créer des liens et de se sentir chez soi.",
+      "mission": {
+        "title": "Notre mission",
+        "body": "Créer des espaces où des personnes de tous horizons peuvent se rencontrer, échanger et participer à la vie de la ville."
+      },
+      "vision": {
+        "title": "Notre vision",
+        "body": "Un Zurich plus inclusif, où chacune et chacun peut trouver sa place et contribuer à la vie collective."
+      },
+      "values": "Ce qui nous tient à cœur",
+      "community": "Communauté",
+      "dialogue": "Dialogue",
+      "diversity": "Diversité",
+      "inclusion": "Inclusion",
+      "team": {
+        "title": "L’équipe",
+        "body": "La vie collective se construit à plusieurs. Chaque personne peut y apporter quelque chose."
+      }
+    },
+    "events": {
+      "title": "Se retrouver.",
+      "intro": "Découvrez des occasions de faire des rencontres, de partager des expériences et de participer à la vie locale à Zurich.",
+      "calendar": "Ouvrir le calendrier des événements"
+    },
+    "get-involved": {
+      "title": "Trouvez votre place.",
+      "intro": "Il existe bien des façons de participer. Partagez vos idées, donnez de votre temps ou discutons d’une collaboration."
+    },
+    "donate": {
+      "title": "Faire la différence.",
+      "intro": "Aidez à créer davantage d’occasions de se rencontrer, de tisser des liens et de se sentir chez soi à Zurich.",
+      "methods": "Comment faire un don",
+      "unavailable": "Les dons en ligne sont actuellement indisponibles.",
+      "form": "Ouvrir le formulaire de don",
+      "payment": "Ouvrir le lien de paiement",
+      "twint": "Faire un don avec TWINT"
+    },
+    "contact": {
+      "title": "Parlons ensemble.",
+      "intro": "Une question sur Fuá ou une idée de collaboration ? Retrouvez ici nos coordonnées.",
+      "email": "E-mail",
+      "unavailable": "Notre adresse e-mail sera bientôt disponible ici.",
+      "action": "Nous contacter"
+    },
+    "notFound": {
+      "title": "Page introuvable",
+      "intro": "La page a peut-être été déplacée ou l’adresse saisie est incorrecte.",
+      "home": "Retour à l’accueil"
+    }
   }
 }

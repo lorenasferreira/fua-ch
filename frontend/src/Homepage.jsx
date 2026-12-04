@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { languages } from './i18n'
 import logo from './assets/fua-logo.png'
-import { events, navigation, waysToJoin } from './content'
+import { events, navigation, publicDetails, routes, waysToJoin } from './content'
 import styles from './Homepage.module.css'
 
 const imagePath = (name) => import.meta.env.BASE_URL + 'images/' + name
@@ -11,23 +11,24 @@ function Arrow({ diagonal = false }) {
   return <span aria-hidden="true">{diagonal ? '↗' : '→'}</span>
 }
 
-function Rays({ className = '' }) {
+export function Rays({ className = '' }) {
   return <span aria-hidden="true" className={`${styles.rays} ${className}`}><i /><i /><i /><i /></span>
 }
 
 function Brand({ footer = false }) {
   const { t } = useTranslation()
   return (
-    <a className={footer ? styles.footerLogo : styles.logo} href="#home" aria-label={t('nav.brand')}>
+    <a className={footer ? styles.footerLogo : styles.logo} href={routes.home} aria-label={t('nav.brand')}>
       <img src={logo} width="371" height="207" alt="Fuá" />
     </a>
   )
 }
 
-function Header() {
+export function Header({ page }) {
   const { t, i18n } = useTranslation()
   const [expanded, setExpanded] = useState(false)
   const toggle = useRef(null)
+  const nav = useRef(null)
 
   useEffect(() => {
     const desktop = window.matchMedia('(width > 920px)')
@@ -38,20 +39,31 @@ function Header() {
     return () => desktop.removeEventListener('change', closeOnDesktop)
   }, [])
 
-  function selectSection(event) {
-    if (!expanded || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    const target = document.getElementById(event.currentTarget.hash.slice(1))
-    target?.focus({ preventScroll: true })
-    setExpanded(false)
-  }
+  useEffect(() => {
+    if (!expanded) return
+
+    function dismissOutside(event) {
+      if (nav.current?.contains(event.target) || toggle.current?.contains(event.target)) return
+      if (nav.current?.contains(document.activeElement)) toggle.current?.focus()
+      setExpanded(false)
+    }
+
+    function dismissOnEscape(event) {
+      if (event.key !== 'Escape' || event.defaultPrevented) return
+      setExpanded(false)
+      toggle.current?.focus()
+    }
+
+    document.addEventListener('click', dismissOutside)
+    document.addEventListener('keydown', dismissOnEscape)
+    return () => {
+      document.removeEventListener('click', dismissOutside)
+      document.removeEventListener('keydown', dismissOnEscape)
+    }
+  }, [expanded])
 
   return (
-    <header className={styles.header} id="home" tabIndex={-1} onKeyDown={(event) => {
-      if (event.key === 'Escape' && expanded) {
-        setExpanded(false)
-        toggle.current.focus()
-      }
-    }}>
+    <header className={styles.header}>
       <a className={styles.skip} href="#main">{t('nav.skip')}</a>
       <div className={`wrap ${styles.headerInner}`}>
         <Brand />
@@ -59,13 +71,19 @@ function Header() {
           aria-controls="main-nav" onClick={() => setExpanded((value) => !value)}>
           {t(expanded ? 'nav.close' : 'nav.menu')} <span aria-hidden="true">{expanded ? '×' : '☰'}</span>
         </button>
-        <nav id="main-nav" aria-label={t('nav.primary')} className={styles.nav} data-expanded={expanded}>
-          {navigation.map((id) => <a key={id} href={`#${id}`} onClick={selectSection}>{t(`nav.${id}`)}</a>)}
-          <a href="#donate" className={`button ${styles.donateNav}`} onClick={selectSection}>{t('nav.donate')} <Arrow diagonal /></a>
-          <select className={styles.language} aria-label={t('nav.language')} value={i18n.resolvedLanguage}
-            onChange={(event) => i18n.changeLanguage(event.target.value)}>
-            {languages.map(({ code, name }) => <option key={code} value={code} lang={code}>{name}</option>)}
-          </select>
+        <nav ref={nav} id="main-nav" aria-label={t('nav.primary')} className={styles.nav} data-expanded={expanded}
+          onClick={(event) => {
+            if (event.target.closest('a') && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) setExpanded(false)
+          }}>
+          {navigation.map((id) => <a key={id} href={routes[id]} aria-current={page === id ? 'page' : undefined}>{t(`nav.${id}`)}</a>)}
+          <a href={routes.donate} aria-current={page === 'donate' ? 'page' : undefined} className={`button ${styles.donateNav}`}>{t('nav.donate')} <Arrow diagonal /></a>
+          <div className={styles.languageControl}>
+            <span aria-hidden="true" className={styles.languageIcon} />
+            <select className={styles.language} aria-label={t('nav.language')} value={i18n.resolvedLanguage}
+              onChange={(event) => i18n.changeLanguage(event.target.value)}>
+              {languages.map(({ code, name }) => <option key={code} value={code} lang={code}>{name}</option>)}
+            </select>
+          </div>
         </nav>
       </div>
     </header>
@@ -81,8 +99,8 @@ function Hero() {
         <h1 id="hero-title"><span>{t('hero.first')}</span>{' '}<span>{t('hero.second')}</span>{' '}<span>{t('hero.third')}</span></h1>
         <p className={styles.intro}>{t('meta.description')}</p>
         <div className={styles.actions}>
-          <a href="#get-involved" className="button">{t('hero.join')} <Arrow /></a>
-          <a href="#events" className="button button-outline">{t('hero.events')} <Arrow diagonal /></a>
+          <a href={routes['get-involved']} className="button">{t('hero.join')} <Arrow /></a>
+          <a href={routes.events} className="button button-outline">{t('hero.events')} <Arrow diagonal /></a>
         </div>
       </div>
       <figure className={styles.heroFigure}>
@@ -91,7 +109,6 @@ function Hero() {
             alt={t('hero.alt')} />
           <Rays className={styles.heroRays} />
         </div>
-        <figcaption className={styles.photoCaption}>{t('hero.caption')}</figcaption>
       </figure>
     </section>
   )
@@ -100,7 +117,7 @@ function Hero() {
 function About() {
   const { t } = useTranslation()
   return (
-    <section id="about" tabIndex={-1} className={styles.about} aria-labelledby="about-title">
+    <section id="about" className={styles.about} aria-labelledby="about-title">
       <div className={`wrap ${styles.aboutInner}`}>
         <div>
           <p className={styles.eyebrow}>{t('about.label')}</p>
@@ -108,11 +125,7 @@ function About() {
         </div>
         <div className={styles.aboutCopy}>
           <p>{t('about.intro')}</p>
-          <details>
-            <summary className={styles.textLink}>{t('about.more')} <Arrow /></summary>
-            <p>{t('about.details')}</p>
-          </details>
-          <small>{t('about.note')}</small>
+          <a href={routes.about} className={styles.textLink}>{t('about.more')} <Arrow /></a>
         </div>
         <Rays className={styles.aboutRays} />
       </div>
@@ -131,9 +144,9 @@ function EventCard({ event, onView }) {
       <h3>{t(`events.${event.id}.title`)}</h3>
       <p>{t('events.date')}</p>
       <a href={`#${event.id}`} aria-haspopup="dialog" onClick={(click) => {
-        if (click.metaKey || click.ctrlKey || click.shiftKey || click.altKey) return
+        if (click.button !== 0 || click.metaKey || click.ctrlKey || click.shiftKey || click.altKey) return
         click.preventDefault()
-        onView(event)
+        onView(event, click.currentTarget)
       }} className={styles.textLink} aria-label={t('events.viewNamed', { title: t(`events.${event.id}.title`) })}>{t('events.view')} <Arrow diagonal /></a>
     </article>
   )
@@ -142,15 +155,14 @@ function EventCard({ event, onView }) {
 function Events({ onView }) {
   const { t } = useTranslation()
   return (
-    <section id="events" tabIndex={-1} className={`wrap ${styles.events}`} aria-labelledby="events-title">
+    <section id="events" className={`wrap ${styles.events}`} aria-labelledby="events-title">
       <div className={styles.sectionHead}>
         <div>
           <p className={styles.eyebrow}><span className={styles.dot} /> {t('events.label')}</p>
           <h2 id="events-title">{t('events.title')}</h2>
         </div>
-        <button type="button" className="button button-outline" aria-haspopup="dialog" onClick={() => onView('events')}>{t('events.seeAll')} <Arrow /></button>
+        <a href={routes.events} className="button button-outline">{t('events.seeAll')} <Arrow /></a>
       </div>
-      <p className={styles.sectionNote}>{t('events.note')}</p>
       <div className={styles.eventGrid}>
         {events.map((event) => <div key={event.id} id={event.id}><EventCard event={event} onView={onView} /></div>)}
       </div>
@@ -161,16 +173,15 @@ function Events({ onView }) {
 function GetInvolved() {
   const { t } = useTranslation()
   return (
-    <section id="get-involved" tabIndex={-1} className={styles.involved} aria-labelledby="involved-title">
+    <section id="get-involved" className={styles.involved} aria-labelledby="involved-title">
       <div className={`wrap ${styles.involvedInner}`}>
         <div>
           <p className={styles.eyebrow}>{t('hero.join')}</p>
           <h2 id="involved-title">{t('involved.first')} <br className={styles.desktopBreak} />{t('involved.second')}</h2>
-          <p className={styles.sectionNote}>{t('involved.note')}</p>
         </div>
         <div className={styles.ways}>
           {waysToJoin.map((id) => (
-            <a key={id} href="#contact" className={styles.way}>
+            <a key={id} href={routes.contact} className={styles.way}>
               <div><h3>{t(`involved.${id}.title`)}</h3><p>{t(`involved.${id}.description`)}</p></div>
               <span className={styles.wayArrow}><Arrow diagonal /></span>
             </a>
@@ -181,40 +192,38 @@ function GetInvolved() {
   )
 }
 
-function Donation({ onView }) {
+function Donation() {
   const { t } = useTranslation()
   return (
-    <section className={styles.donation} id="donate" tabIndex={-1} aria-labelledby="donation-title">
+    <section className={styles.donation} id="donate" aria-labelledby="donation-title">
       <div className={`wrap ${styles.donationInner}`}>
         <p className={styles.eyebrow}><span className={styles.dot} /> {t('donate.label')}</p>
         <h2 id="donation-title">{t('donate.title')}</h2>
         <p>{t('donate.description')}</p>
-        <button type="button" className="button button-yellow" aria-haspopup="dialog" onClick={() => onView('donation')}>{t('donate.label')} <Arrow diagonal /></button>
-        <small>{t('donate.note')}</small>
+        <a href={routes.donate} className="button button-yellow">{t('donate.learn')} <Arrow diagonal /></a>
         <Rays className={styles.donationRays} />
       </div>
     </section>
   )
 }
 
-function Footer() {
+export function Footer({ page }) {
   const { t } = useTranslation()
   return (
-    <footer id="contact" tabIndex={-1} className={styles.footer}>
+    <footer id="contact" className={styles.footer}>
       <div className={`wrap ${styles.footerGrid}`}>
         <div><Brand footer /><p className={styles.footerTagline}>{t('hero.first')} {t('hero.second')} {t('hero.third')}</p></div>
         <div>
           <h2>{t('footer.explore')}</h2>
           <nav aria-label={t('nav.footer')}>
-            {navigation.map((id) => <a key={id} href={`#${id}`}>{t(`nav.${id}`)}</a>)}
-            <a href="#donate">{t('nav.donate')}</a>
+            {navigation.map((id) => <a key={id} href={routes[id]} aria-current={page === id ? 'page' : undefined}>{t(`nav.${id}`)}</a>)}
+            <a href={routes.donate} aria-current={page === 'donate' ? 'page' : undefined}>{t('nav.donate')}</a>
           </nav>
         </div>
         <div>
           <h2>{t('nav.contact')}</h2>
           <p>{t('footer.location')}</p>
-          <p>{t('footer.contactPending')}</p>
-          <p>{t('footer.socialPending')}</p>
+          {publicDetails.email && <a className={styles.footerEmail} href={`mailto:${publicDetails.email}`}>{publicDetails.email}</a>}
         </div>
       </div>
       <div className={`wrap ${styles.footerBottom}`}>
@@ -224,35 +233,22 @@ function Footer() {
   )
 }
 
-function PreviewDialog({ preview, setPreview }) {
+function EventPreview({ event, onClose }) {
   const { t } = useTranslation()
   const dialog = useRef(null)
-  const heading = useRef(null)
 
   useEffect(() => {
-    if (!preview) return
-    if (dialog.current.open) heading.current.focus()
-    else dialog.current.showModal()
-  }, [preview])
-
-  const title = preview === 'events' ? t('events.examples') : preview === 'donation' ? t('donate.label') : preview && t(`events.${preview.id}.title`)
+    if (event && !dialog.current.open) dialog.current.showModal()
+  }, [event])
 
   return (
-    <dialog ref={dialog} className={styles.dialog} aria-labelledby="preview-title" onClose={(event) => {
-      if (!event.currentTarget.open) setPreview(null)
-    }}>
-      <form method="dialog"><button className="button button-outline">{t('nav.close')} <span aria-hidden="true">×</span></button></form>
-      {preview && <>
-        <h2 ref={heading} id="preview-title" tabIndex={-1}>{title}</h2>
-        {preview === 'donation' ? <p>{t('donate.details')}</p> :
-          preview === 'events' ? <>
-            <p>{t('events.details')}</p>
-            <ul>{events.map((event) => <li key={event.id}><button className={styles.textLink} type="button" onClick={() => setPreview(event)}>{t(`events.${event.id}.title`)} <Arrow /></button></li>)}</ul>
-          </> : <>
-            <p className={styles.eyebrow}>{t('events.example', { category: t(`events.${preview.id}.category`) })}</p>
-            <p>{t(`events.${preview.id}.description`)}</p>
-            <p>{t('events.date')}</p>
-          </>}
+    <dialog ref={dialog} className={styles.dialog} aria-labelledby="event-preview-title" onClose={onClose}>
+      {event && <>
+        <form method="dialog"><button autoFocus className="button button-outline">{t('nav.close')} <span aria-hidden="true">×</span></button></form>
+        <h2 id="event-preview-title">{t(`events.${event.id}.title`)}</h2>
+        <p className={styles.eyebrow}>{t(`events.${event.id}.category`)}</p>
+        <p>{t(`events.${event.id}.description`)}</p>
+        <p>{t('events.date')}</p>
       </>}
     </dialog>
   )
@@ -260,18 +256,22 @@ function PreviewDialog({ preview, setPreview }) {
 
 export function Homepage() {
   const [preview, setPreview] = useState(null)
+  const trigger = useRef(null)
+
   return (
     <>
-      <Header />
-      <main id="main" tabIndex={-1}>
-        <Hero />
-        <About />
-        <Events onView={setPreview} />
-        <GetInvolved />
-        <Donation onView={setPreview} />
-      </main>
-      <Footer />
-      <PreviewDialog preview={preview} setPreview={setPreview} />
+      <Hero />
+      <About />
+      <Events onView={(event, link) => {
+        trigger.current = link
+        setPreview(event)
+      }} />
+      <GetInvolved />
+      <Donation />
+      <EventPreview event={preview} onClose={() => {
+        setPreview(null)
+        trigger.current?.focus()
+      }} />
     </>
   )
 }

@@ -23,8 +23,6 @@ try {
 
 function updateDocument(language) {
   document.documentElement.lang = language
-  document.title = i18n.t('meta.title')
-  document.querySelector('meta[name="description"]').content = i18n.t('meta.description')
   try {
     localStorage.setItem(storageKey, language)
   } catch {

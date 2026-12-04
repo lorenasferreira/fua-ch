@@ -25,29 +25,23 @@
     "third": "Thrive.",
     "join": "Get involved",
     "events": "Explore events",
-    "alt": "Friends laughing together around an outdoor lunch table",
-    "caption": "Illustrative photography"
+    "alt": "Friends laughing together around an outdoor lunch table"
   },
   "about": {
     "label": "About Fuá",
     "first": "A place to",
     "second": "belong.",
     "intro": "Fuá is a community organization in Zürich. We want to make it easier for people from different backgrounds to meet, feel at home and take part in the life of the city.",
-    "more": "Learn more",
-    "details": "Shared meals, creative workshops and cultural gatherings are a few ideas for bringing people together.",
-    "note": "Introduction pending approval"
+    "more": "Learn more"
   },
   "events": {
     "label": "What’s on",
     "title": "Upcoming events",
     "seeAll": "View all events",
-    "note": "Event ideas · Illustrative photography",
+    "empty": "There are no upcoming events listed at the moment.",
     "date": "Date to be confirmed",
     "view": "View event",
     "viewNamed": "View event: {{title}}",
-    "examples": "Event ideas",
-    "details": "These are ideas for possible events. Dates are pending confirmation.",
-    "example": "Event idea · {{category}}",
     "community-table": {
       "category": "Community gatherings",
       "title": "Around the community table",
@@ -67,7 +61,6 @@
   "involved": {
     "first": "Find your",
     "second": "place.",
-    "note": "Possible ways to take part",
     "community": {
       "title": "Join the community",
       "description": "Meet more of your neighbours and help shape the kinds of gatherings you’d like to see."
@@ -85,14 +78,64 @@
     "label": "Support Fuá",
     "title": "Make a difference.",
     "description": "Help create more opportunities for people to meet, connect and feel at home in Zürich.",
-    "note": "Donation details pending confirmation",
-    "details": "Donation information will be available once confirmed."
+    "learn": "Explore ways to support"
   },
   "footer": {
     "explore": "Explore",
     "location": "Zürich, Switzerland",
-    "contactPending": "Contact details to be confirmed",
-    "socialPending": "Social media links to be confirmed",
     "credit": "Developed by {{name}}"
+  },
+  "pages": {
+    "about": {
+      "title": "A place to belong.",
+      "intro": "Fuá brings a simple idea to community life in Zürich: it should be easier to meet, connect and feel at home.",
+      "mission": {
+        "title": "Our mission",
+        "body": "Create space for people from different backgrounds to meet, exchange ideas and take part in the life of the city."
+      },
+      "vision": {
+        "title": "Our vision",
+        "body": "A more inclusive Zürich where people feel they belong and can shape community life together."
+      },
+      "values": "What matters to us",
+      "community": "Community",
+      "dialogue": "Dialogue",
+      "diversity": "Diversity",
+      "inclusion": "Inclusion",
+      "team": {
+        "title": "The team",
+        "body": "Community life takes many hands. Everyone has something to contribute."
+      }
+    },
+    "events": {
+      "title": "Come together.",
+      "intro": "Discover opportunities to meet people, share experiences and connect with community life in Zürich.",
+      "calendar": "Open the event calendar"
+    },
+    "get-involved": {
+      "title": "Find your place.",
+      "intro": "There are many ways to take part. Bring your ideas, share your time or start a conversation about working together."
+    },
+    "donate": {
+      "title": "Make a difference.",
+      "intro": "Help create more opportunities for people to meet, connect and feel at home in Zürich.",
+      "methods": "Ways to give",
+      "unavailable": "Online donations are currently unavailable.",
+      "form": "Open the donation form",
+      "payment": "Open the payment link",
+      "twint": "Give with TWINT"
+    },
+    "contact": {
+      "title": "Let’s talk.",
+      "intro": "Have a question about Fuá or an idea for working together? This is where you can find our contact details.",
+      "email": "Email",
+      "unavailable": "Our email address will be available here soon.",
+      "action": "Get in touch"
+    },
+    "notFound": {
+      "title": "Page not found",
+      "intro": "The page you’re looking for may have moved or the address may be incorrect.",
+      "home": "Back to Home"
+    }
   }
 }

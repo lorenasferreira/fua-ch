@@ -1,26 +1,31 @@
 # Fuá
 
-Fuá’s multilingual institutional website introduces the organization’s community focus in Zürich and gives visitors a place to explore activities, participation and support.
+Fuá’s institutional website introduces its community focus in Zürich and provides pages for events, participation, donations and contact.
 
-The Home page is in the first client-review phase. The English, German and French copy is provisional. The page labels illustrative photography and event ideas, and marks contact, social and donation details as pending. Final copy, approved images and confirmed details are awaiting client input.
+The first client review covers six responsive pages and a branded page for unknown routes. English is the default language. German and French are available across the site, with the selected language remembered in the browser. The Home includes illustrative photography and three example event previews for client review.
 
-## Features and stack
+## Pages
 
-- Responsive single-page Home with section navigation, a mobile menu, and event and donation information dialogs.
-- English by default, with German and French available through a language selector. The browser remembers the selection when local storage is available.
-- React, Vite, i18next, react-i18next, CSS Modules, and self-hosted Fraunces and Montserrat.
+| Page | Route |
+| --- | --- |
+| Home | `/` |
+| About Us | `/about` |
+| Events | `/events` |
+| Get Involved | `/get-involved` |
+| Donate | `/donate` |
+| Contact | `/contact` |
 
 ## Project structure
 
 | Location | Contents |
 | --- | --- |
-| `frontend/` | Vite app and npm lockfile |
-| `frontend/src/locales/` | English, German and French translations |
-| `frontend/src/tokens.css` | Shared color, typography and layout tokens |
-| `frontend/public/images/` | Website photography |
-| `docs/` | Design system and implementation screenshots |
-
-See the [Fuá design system](docs/DESIGN_SYSTEM.md) for brand and layout details.
+| `frontend/` | React and Vite app, npm lockfile and Vercel configuration |
+| `frontend/src/locales/` | English, German and French copy managed with i18next |
+| `frontend/src/content.js` | Route definitions and confirmed public URLs and email |
+| `frontend/src/assets/` | Fuá brand artwork |
+| `frontend/public/images/` | Home photography for the review |
+| `frontend/src/tokens.css` | Shared colors, typography and layout tokens |
+| `docs/` | [Design system](docs/DESIGN_SYSTEM.md), [content checklist](docs/CONTENT_CHECKLIST.md) and review screenshots |
 
 ## Local development
 
@@ -32,25 +37,29 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+To check the production bundle, run `npm run build` and `npm run preview` from `frontend/`. Vite writes the bundle to `frontend/dist/`.
 
-## Production build
+## Vercel review configuration
 
-```sh
-cd frontend
-npm ci
-npm run build
-npm run preview
-```
+When publication is approved, import the GitHub repository in Vercel and use these project settings. [Vercel’s Vite deployment guide](https://vercel.com/docs/frameworks/frontend/vite#using-vite-to-make-spas)
 
-Vite writes the static production site to `frontend/dist/`. The package currently provides development, build and preview commands.
+| Setting | Value |
+| --- | --- |
+| Root Directory | `frontend` |
+| Framework Preset | Vite |
+| Install Command | `npm ci` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Environment variables | None required |
+
+The [Vercel configuration](frontend/vercel.json) serves the app for direct page URLs. The app renders its branded 404 for unknown URLs reached through the SPA fallback. Those rewritten responses can carry HTTP 200.
+
+During review, the HTML robots meta tag and Vercel’s `X-Robots-Tag` header request `noindex, nofollow`. The robots file allows crawlers to read those directives. Remove both directives when public indexing is approved. Keep local environment files, credentials, build output and Vercel project metadata out of Git.
 
 ## Home page screenshots
 
-These images show the implemented English Home page.
-
-| Desktop · 1440px | Mobile · 390px |
+| Desktop · 1440 px | Mobile · 390 px |
 | --- | --- |
-| ![Desktop implementation of the Fuá Home page](docs/screenshots/desktop.webp) | ![Mobile implementation of the Fuá Home page](docs/screenshots/mobile.webp) |
+| ![Desktop Fuá Home page](docs/screenshots/desktop.webp) | ![Mobile Fuá Home page](docs/screenshots/mobile.webp) |
 
 Developed by [Lorena Ferreira](https://lorenaferreira.dev).
