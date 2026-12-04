@@ -25,8 +25,7 @@
     "third": "Aufblühen.",
     "join": "Mitmachen",
     "events": "Veranstaltungen entdecken",
-    "alt": "Eine Gruppe lacht beim gemeinsamen Mittagessen im Freien",
-    "caption": "Beispielfoto"
+    "alt": "Eine Gruppe lacht beim gemeinsamen Mittagessen im Freien"
   },
   "about": {
     "label": "Über Fuá",
@@ -34,20 +33,15 @@
     "second": "Ankommen.",
     "intro": "Fuá ist eine Gemeinschaftsorganisation in Zürich. Wir möchten Menschen mit unterschiedlichen Hintergründen dabei unterstützen, sich kennenzulernen, sich hier zu Hause zu fühlen und am Stadtleben teilzunehmen.",
     "more": "Mehr erfahren",
-    "details": "Gemeinsame Mahlzeiten, kreative Workshops und kulturelle Treffen sind einige Ideen, um Menschen zusammenzubringen.",
-    "note": "Einführung wartet auf Freigabe"
+    "details": "Gemeinsame Mahlzeiten, kreative Workshops und kulturelle Treffen sind einige Ideen, um Menschen zusammenzubringen."
   },
   "events": {
     "label": "Was läuft",
     "title": "Kommende Veranstaltungen",
     "seeAll": "Alle Veranstaltungen ansehen",
-    "note": "Veranstaltungsideen · Beispielfotos",
     "date": "Termin noch offen",
     "view": "Veranstaltung ansehen",
     "viewNamed": "Veranstaltung ansehen: {{title}}",
-    "examples": "Veranstaltungsideen",
-    "details": "Das sind Ideen für mögliche Veranstaltungen. Die Termine stehen noch nicht fest.",
-    "example": "Veranstaltungsidee · {{category}}",
     "community-table": {
       "category": "Nachbarschaftstreffen",
       "title": "Gemeinsam am Tisch",
@@ -67,7 +61,6 @@
   "involved": {
     "first": "Finde deinen",
     "second": "Platz.",
-    "note": "Möglichkeiten zum Mitmachen",
     "community": {
       "title": "Teil der Gemeinschaft werden",
       "description": "Lerne Menschen aus deiner Nachbarschaft kennen und gestalte die Treffen mit, die du dir wünschst."
@@ -85,14 +78,11 @@
     "label": "Fuá unterstützen",
     "title": "Bewirke etwas.",
     "description": "Hilf mit, mehr Gelegenheiten zu schaffen, damit Menschen in Zürich einander begegnen, Kontakte knüpfen und sich zu Hause fühlen können.",
-    "note": "Spendeninformationen folgen",
-    "details": "Die Informationen zum Spenden werden veröffentlicht, sobald sie bestätigt sind."
+    "learn": "Nach Unterstützungsmöglichkeiten fragen"
   },
   "footer": {
     "explore": "Entdecken",
     "location": "Zürich, Schweiz",
-    "contactPending": "Kontaktdaten folgen",
-    "socialPending": "Social-Media-Links folgen",
     "credit": "Entwickelt von {{name}}"
   }
 }

@@ -25,8 +25,7 @@
     "third": "S’épanouir.",
     "join": "Participer",
     "events": "Découvrir les événements",
-    "alt": "Des amis rient autour d’un déjeuner en plein air",
-    "caption": "Photo d’illustration"
+    "alt": "Des amis rient autour d’un déjeuner en plein air"
   },
   "about": {
     "label": "À propos de Fuá",
@@ -34,20 +33,15 @@
     "second": "trouver sa place.",
     "intro": "Fuá est une organisation communautaire à Zurich. Nous souhaitons aider les personnes de tous horizons à se rencontrer, à se sentir chez elles et à participer à la vie de la ville.",
     "more": "En savoir plus",
-    "details": "Des repas partagés, des ateliers créatifs et des rencontres culturelles sont autant d’idées pour réunir les gens.",
-    "note": "Présentation en attente de validation"
+    "details": "Des repas partagés, des ateliers créatifs et des rencontres culturelles sont autant d’idées pour réunir les gens."
   },
   "events": {
     "label": "À découvrir",
     "title": "Événements à venir",
     "seeAll": "Voir tous les événements",
-    "note": "Idées d’événements · Photos d’illustration",
     "date": "Date à confirmer",
     "view": "Voir l’événement",
     "viewNamed": "Voir l’événement : {{title}}",
-    "examples": "Idées d’événements",
-    "details": "Ce sont des idées d’événements. Les dates restent à confirmer.",
-    "example": "Idée d’événement · {{category}}",
     "community-table": {
       "category": "Rencontres de quartier",
       "title": "Autour d’une table commune",
@@ -67,7 +61,6 @@
   "involved": {
     "first": "Trouvez",
     "second": "votre place.",
-    "note": "Des pistes pour participer",
     "community": {
       "title": "Rejoindre la communauté",
       "description": "Rencontrez les gens de votre quartier et contribuez à organiser les rencontres qui vous tiennent à cœur."
@@ -85,14 +78,11 @@
     "label": "Soutenir Fuá",
     "title": "Faites la différence.",
     "description": "Aidez à créer des occasions de se rencontrer, de tisser des liens et de se sentir chez soi à Zurich.",
-    "note": "Modalités de don à confirmer",
-    "details": "Les informations sur les dons seront disponibles une fois confirmées."
+    "learn": "Nous contacter pour soutenir Fuá"
   },
   "footer": {
     "explore": "Découvrir",
     "location": "Zurich, Suisse",
-    "contactPending": "Coordonnées à confirmer",
-    "socialPending": "Liens vers les réseaux sociaux à confirmer",
     "credit": "Développé par {{name}}"
   }
 }

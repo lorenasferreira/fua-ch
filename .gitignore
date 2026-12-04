@@ -20,3 +20,6 @@ dist/
 coverage/
 .vite/
 *.log
+
+# Vercel project metadata
+.vercel/

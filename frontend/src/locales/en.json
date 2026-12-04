@@ -25,8 +25,7 @@
     "third": "Thrive.",
     "join": "Get involved",
     "events": "Explore events",
-    "alt": "Friends laughing together around an outdoor lunch table",
-    "caption": "Illustrative photography"
+    "alt": "Friends laughing together around an outdoor lunch table"
   },
   "about": {
     "label": "About Fuá",
@@ -34,20 +33,15 @@
     "second": "belong.",
     "intro": "Fuá is a community organization in Zürich. We want to make it easier for people from different backgrounds to meet, feel at home and take part in the life of the city.",
     "more": "Learn more",
-    "details": "Shared meals, creative workshops and cultural gatherings are a few ideas for bringing people together.",
-    "note": "Introduction pending approval"
+    "details": "Shared meals, creative workshops and cultural gatherings are a few ideas for bringing people together."
   },
   "events": {
     "label": "What’s on",
     "title": "Upcoming events",
     "seeAll": "View all events",
-    "note": "Event ideas · Illustrative photography",
     "date": "Date to be confirmed",
     "view": "View event",
     "viewNamed": "View event: {{title}}",
-    "examples": "Event ideas",
-    "details": "These are ideas for possible events. Dates are pending confirmation.",
-    "example": "Event idea · {{category}}",
     "community-table": {
       "category": "Community gatherings",
       "title": "Around the community table",
@@ -67,7 +61,6 @@
   "involved": {
     "first": "Find your",
     "second": "place.",
-    "note": "Possible ways to take part",
     "community": {
       "title": "Join the community",
       "description": "Meet more of your neighbours and help shape the kinds of gatherings you’d like to see."
@@ -85,14 +78,11 @@
     "label": "Support Fuá",
     "title": "Make a difference.",
     "description": "Help create more opportunities for people to meet, connect and feel at home in Zürich.",
-    "note": "Donation details pending confirmation",
-    "details": "Donation information will be available once confirmed."
+    "learn": "Ask about supporting Fuá"
   },
   "footer": {
     "explore": "Explore",
     "location": "Zürich, Switzerland",
-    "contactPending": "Contact details to be confirmed",
-    "socialPending": "Social media links to be confirmed",
     "credit": "Developed by {{name}}"
   }
 }
