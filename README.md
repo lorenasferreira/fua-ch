@@ -2,7 +2,9 @@
 
 Fuá’s institutional website introduces its community focus in Zürich and provides pages for events, participation, donations and contact.
 
-The first client review covers six responsive pages and a branded page for unknown routes. English is the default language. German and French are available across the site, with the selected language remembered in the browser. The Home includes illustrative photography and three example event previews for client review.
+The client review covers six responsive pages and a branded page for unknown routes. English is the default, with Swiss Standard German also available. The browser remembers the selected language. French resources are retained for future use. An existing French browser preference falls back to English.
+
+The site uses the client’s institutional content and founders’ photo. Events link to Luma and online donations use RaiseNow. See [integration configuration and limitations](docs/INTEGRATIONS.md) and the [client review checklist](docs/CONTENT_CHECKLIST.md).
 
 ## Pages
 
@@ -23,9 +25,9 @@ The first client review covers six responsive pages and a branded page for unkno
 | `frontend/src/locales/` | English, German and French copy managed with i18next |
 | `frontend/src/content.js` | Route definitions and confirmed public URLs and email |
 | `frontend/src/assets/` | Fuá brand artwork |
-| `frontend/public/images/` | Home photography for the review |
+| `frontend/public/images/` | Home photography and optimized founder portraits |
 | `frontend/src/tokens.css` | Shared colors, typography and layout tokens |
-| `docs/` | [Design system](docs/DESIGN_SYSTEM.md), [content checklist](docs/CONTENT_CHECKLIST.md) and review screenshots |
+| `docs/` | [Design system](docs/DESIGN_SYSTEM.md), [content checklist](docs/CONTENT_CHECKLIST.md), [integrations](docs/INTEGRATIONS.md) and review screenshots |
 
 ## Local development
 

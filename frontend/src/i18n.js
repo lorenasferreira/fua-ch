@@ -7,7 +7,6 @@ import fr from './locales/fr.json'
 export const languages = [
   { code: 'en', name: 'English' },
   { code: 'de', name: 'Deutsch' },
-  { code: 'fr', name: 'Français' },
 ]
 
 const storageKey = 'fua-language'

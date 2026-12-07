@@ -37,27 +37,14 @@
   },
   "events": {
     "label": "Was läuft",
-    "title": "Kommende Veranstaltungen",
+    "title": "Veranstaltungen auf Luma",
     "seeAll": "Alle Veranstaltungen ansehen",
-    "empty": "Derzeit sind keine kommenden Veranstaltungen aufgeführt.",
-    "date": "Termin noch offen",
-    "view": "Veranstaltung ansehen",
-    "viewNamed": "Veranstaltung ansehen: {{title}}",
-    "community-table": {
-      "category": "Nachbarschaftstreffen",
-      "title": "Gemeinsam am Tisch",
-      "description": "Stell dir einen gemeinsamen Tisch vor, an dem Menschen aus der Nachbarschaft etwas zu essen mitbringen, Geschichten erzählen und sich kennenlernen."
-    },
-    "making-together": {
-      "category": "Workshops",
-      "title": "Gemeinsam kreativ",
-      "description": "Eine Idee für einen kreativen Workshop, in dem alle ein Handwerk ausprobieren und ihre Werke miteinander teilen können."
-    },
-    "many-voices": {
-      "category": "Kulturveranstaltungen",
-      "title": "Viele Stimmen, eine Stadt",
-      "description": "Eine Idee für einen Abend mit Musik und Geschichten, der den vielen Kulturen Zürichs Raum gibt."
-    }
+    "empty": "Derzeit sind keine Veranstaltungen aufgeführt.",
+    "calendar": "Veranstaltungskalender",
+    "loading": "Luma wird geladen …",
+    "failed": "Die Veranstaltungen konnten nicht geladen werden.",
+    "addCalendar": "Zum Kalender hinzufügen",
+    "openingAction": "Eröffnungsanlass ansehen"
   },
   "involved": {
     "first": "Finde deinen",
@@ -78,8 +65,7 @@
   "donate": {
     "label": "Fuá unterstützen",
     "title": "Bewirke etwas.",
-    "description": "Hilf mit, mehr Gelegenheiten zu schaffen, damit Menschen in Zürich einander begegnen, Kontakte knüpfen und sich zu Hause fühlen können.",
-    "learn": "Unterstützungsmöglichkeiten"
+    "description": "Mit Spenden und Sponsoring können wir unsere Veranstaltungen für alle zugänglich halten."
   },
   "footer": {
     "explore": "Entdecken",
@@ -88,49 +74,79 @@
   },
   "pages": {
     "about": {
-      "title": "Ein Ort zum Ankommen.",
-      "intro": "Fuá steht für eine einfache Idee: In Zürich soll es leichter sein, Menschen kennenzulernen, Kontakte zu knüpfen und sich zu Hause zu fühlen.",
-      "mission": {
-        "title": "Unsere Mission",
-        "body": "Wir möchten Raum schaffen, damit Menschen mit unterschiedlichen Hintergründen sich begegnen, Ideen austauschen und am Stadtleben teilhaben können."
+      "title": "Hier gehören wir dazu.",
+      "intro": "Für Fuá geht Integration in beide Richtungen. Wir schaffen öffentliche Diskussionsforen und informelle Treffpunkte, an denen sich Zugewanderte, Menschen, die in der Schweiz leben, und lokale Institutionen auf Augenhöhe austauschen. Gemeinsam sprechen wir darüber, was funktioniert und wo es hakt.",
+      "story": "Die Geschichte hinter Fuá",
+      "history": [
+        "Fuá entstand 2026, als wir, Lys und Roman, beide geflüchtet und zugewandert, beschlossen, unsere Erfahrungen beim Aufbau eines Lebens in der Schweiz mit anderen zu teilen.",
+        "Im brasilianischen Portugiesisch bedeutet <origin>fuá</origin> so viel wie Aufruhr oder Wirbel: ein Lärm, der die Leute zum Reden bringt. Genau diesen Wirbel wollen wir in der Schweiz machen. Wir wollen offen über Integration sprechen, auch dort, wo man aus Höflichkeit lieber schweigt."
+      ],
+      "approach": "Integration geht in beide Richtungen",
+      "criteria": "Das Schweizer Recht beurteilt Integration anhand von vier Kriterien: Beachtung der öffentlichen Sicherheit und Ordnung, Respektierung der Werte der Bundesverfassung, Sprachkompetenzen und Teilnahme am Wirtschaftsleben oder am Erwerb von Bildung. Wir wollen offen fragen, was jedes dieser Kriterien konkret von den Menschen verlangt, die neu hier sind, und was es von der Gesellschaft verlangt, die sie aufnimmt. Dazu kommt für uns eine fünfte, ebenso wichtige Frage: Fühlen sich die Menschen sozial und kulturell zugehörig?",
+      "pillars": "Unsere drei Grundpfeiler",
+      "founders": "Wer Fuá gegründet hat",
+      "photo": "Lys Silva und Roman Bogach, die Gründerin und der Mitgründer von Fuá",
+      "lys": {
+        "role": "Gründerin und Präsidentin",
+        "bio": "Lys ist in Brasilien aufgewachsen. Nach Beginn der russischen Grossinvasion 2022 verliess sie die Ukraine und baute sich in der Schweiz ein neues Leben auf. Sie hat in Europa und Lateinamerika im Journalismus, im Marketing, im Programmmanagement und in der Marktforschung gearbeitet. Sie spricht Portugiesisch und Englisch sowie etwas Deutsch und Ukrainisch. Mit Fuá hat sie den Ort geschaffen, den sie sich bei ihrer Ankunft selbst gewünscht hätte."
       },
-      "vision": {
-        "title": "Unsere Vision",
-        "body": "Ein inklusiveres Zürich, in dem sich Menschen zugehörig fühlen und das Zusammenleben mitgestalten können."
-      },
-      "values": "Was uns wichtig ist",
-      "community": "Gemeinschaft",
-      "dialogue": "Dialog",
-      "diversity": "Vielfalt",
-      "inclusion": "Inklusion",
-      "team": {
-        "title": "Das Team",
-        "body": "Gemeinschaft entsteht, wenn viele mitwirken. Alle können etwas beitragen."
+      "roman": {
+        "role": "Mitgründer und Kassier",
+        "bio": "Roman kommt aus der Ukraine und ist der Ehemann von Lys! Er spricht Ukrainisch, Russisch, Deutsch, Schweizerdeutsch, Englisch, Portugiesisch und Mandarin (wir nennen ihn unseren Sprachguru). Bei Fuá kümmert er sich um die Finanzen, die Beschaffung und die Logistik. Und natürlich hört er zu und hilft mit, wenn Lys mitten in der Nacht eine Idee hat!"
       }
     },
     "events": {
       "title": "Zusammenkommen.",
-      "intro": "Entdecke Möglichkeiten, Menschen kennenzulernen, Erfahrungen zu teilen und am Gemeinschaftsleben in Zürich teilzunehmen.",
-      "calendar": "Veranstaltungskalender öffnen"
+      "intro": "Entdecke die Veranstaltungen von Fuá und melde dich über Luma an."
     },
     "get-involved": {
       "title": "Finde deinen Platz.",
-      "intro": "Es gibt viele Wege, sich einzubringen. Teile deine Ideen, schenke Zeit oder komm mit uns über eine Zusammenarbeit ins Gespräch."
+      "intro": "Es gibt viele Wege, mitzumachen. Komm vorbei, teile eine Idee oder hilf mit, unsere Veranstaltungen möglich zu machen.",
+      "ways": "So kannst du mitmachen",
+      "events": {
+        "title": "Komm zu unseren Veranstaltungen.",
+        "body": "Setz dich an einen Gesprächstisch, komm zu einem Vernetzungsabend, zum monatlichen Kaffee, zu einem Bewegungsangebot oder zum Fuá Fest. Alle sind willkommen, ob du seit einer Woche oder schon dein ganzes Leben in der Schweiz bist."
+      },
+      "story": {
+        "title": "Teile deine Geschichte oder dein Wissen.",
+        "body": "Sprich an einer Podiumsdiskussion, leite einen Gesprächstisch oder erzähl uns, was du bei deiner Ankunft gerne gewusst hättest."
+      },
+      "spread": {
+        "title": "Erzähl von uns.",
+        "body": "Folge uns, teile unsere Veranstaltungen und bring jemanden aus deinem Freundeskreis, von der Arbeit oder aus der Nachbarschaft mit."
+      },
+      "member": {
+        "title": "Werde Mitglied.",
+        "body": "Mitglieder unterstützen Fuá und bestimmen an der Generalversammlung mit, in welche Richtung sich der Verein entwickelt."
+      },
+      "support": {
+        "title": "Unterstütze uns finanziell.",
+        "body": "Mit Spenden und Sponsoring können wir unsere Veranstaltungen für alle zugänglich halten."
+      },
+      "volunteer": "Freiwilligenarbeit",
+      "volunteerBody": "Fuá wird vom Vorstand und von Freiwilligen getragen. Jede helfende Hand macht einen Unterschied. Du kannst bei Veranstaltungen mithelfen, Gäste begrüssen, bei der Kommunikation unterstützen, fotografieren oder übersetzen. Du brauchst keine Erfahrung, nur Lust, dazu beizutragen, dass Menschen in der Schweiz näher zusammenrücken.",
+      "volunteerAction": "Freiwillig mithelfen",
+      "partners": "Mit uns zusammenarbeiten",
+      "partnersIntro": "Fuá möchte mit folgenden Partnern zusammenarbeiten:",
+      "partnerList": [
+        "Veranstaltungsorte, Buchhandlungen und Cafés, die uns Raum bieten können.",
+        "Unternehmen und Arbeitgebende, die ihre internationalen Mitarbeitenden unterstützen möchten.",
+        "Schulen, Kulturorganisationen und andere Vereine.",
+        "Institutionen und Stiftungen, die unsere Ziele teilen."
+      ],
+      "partnerAction": "Eine Zusammenarbeit besprechen"
     },
     "donate": {
       "title": "Etwas bewegen.",
-      "intro": "Hilf mit, mehr Gelegenheiten zu schaffen, damit Menschen sich begegnen, Kontakte knüpfen und sich in Zürich zu Hause fühlen.",
-      "methods": "Spendenmöglichkeiten",
-      "unavailable": "Online-Spenden sind derzeit nicht möglich.",
-      "form": "Spendenformular öffnen",
-      "payment": "Zahlungslink öffnen",
-      "twint": "Mit TWINT spenden"
+      "intro": "Mit Spenden und Sponsoring kann Fuá seine Veranstaltungen für alle zugänglich halten. Deine Unterstützung schafft Raum, damit sich Menschen begegnen, Erfahrungen austauschen und auf Augenhöhe über Integration sprechen können.",
+      "methods": "Jetzt spenden",
+      "loading": "Das RaiseNow-Formular wird geladen …",
+      "failed": "Das Spendenformular konnte nicht geladen werden."
     },
     "contact": {
       "title": "Reden wir.",
       "intro": "Hast du eine Frage zu Fuá oder eine Idee für eine Zusammenarbeit? Hier findest du unsere Kontaktdaten.",
       "email": "E-Mail",
-      "unavailable": "Unsere E-Mail-Adresse findest du demnächst hier.",
       "action": "Kontakt aufnehmen"
     },
     "notFound": {
@@ -138,5 +154,31 @@
       "intro": "Die gesuchte Seite wurde möglicherweise verschoben oder die Adresse ist fehlerhaft.",
       "home": "Zurück zur Startseite"
     }
+  },
+  "pillars": {
+    "connect": {
+      "title": "Begegnen",
+      "body": "Integration geht in beide Richtungen. Wir schaffen Gelegenheiten, bei denen sich Zugewanderte und Menschen, die schon lange hier leben, tatsächlich begegnen: an Gesprächstischen, an einem Vernetzungsabend, beim monatlichen Kaffee oder bei einem Picknick. Echte Beziehungen beginnen mit einem Gespräch. Wir machen es leicht, miteinander ins Gespräch zu kommen."
+    },
+    "belong": {
+      "title": "Dazugehören",
+      "body": "Zugehörigkeit ist kein Gefallen, den wir Neuankömmlingen tun. Sie entsteht gemeinsam. Wir möchten, dass sich alle wahrgenommen und gehört fühlen und als ganze Menschen anerkannt werden, unabhängig davon, woher sie kommen. Darüber sprechen wir offen, auch wenn es unbequem ist."
+    },
+    "thrive": {
+      "title": "Aufblühen",
+      "body": "Ankommen ist erst der Anfang. Wir möchten, dass sich Menschen hier weiterentwickeln können: beruflich, mit ihren Ideen, mit ihren Sprachkenntnissen und in ihrem Umfeld. Wir schaffen Raum für Menschen, die ein Unternehmen gründen, lernen, Kunst schaffen oder neu hier sind, und für jene, die ihnen Türen öffnen. Wenn Zugewanderte aufblühen, blüht die Schweiz mit ihnen auf."
+    }
+  },
+  "embed": {
+    "retry": "Erneut versuchen"
+  },
+  "social": {
+    "follow": "Fuá folgen"
+  },
+  "homeEvents": {
+    "title": "Veranstaltungen",
+    "opening": "Eröffnungsanlass",
+    "view": "Veranstaltung ansehen",
+    "comingSoon": "Demnächst"
   }
 }

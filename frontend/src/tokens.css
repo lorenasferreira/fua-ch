@@ -21,7 +21,7 @@
   --header-min-height: 5.55rem;
   --sticky-header-height: calc(var(--header-min-height) + 1px);
   --motion-ease-out: cubic-bezier(.2, .65, .3, 1);
-  --motion-reveal-duration: .38s;
+  --motion-reveal-duration: .65s;
   --motion-photo-duration: .35s;
 }
 

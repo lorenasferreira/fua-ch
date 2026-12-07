@@ -6,6 +6,7 @@ import './i18n'
 import { routes } from './content'
 import { Footer, Header, Homepage } from './Homepage'
 import { pages } from './Pages'
+import { IntegrationDialogs } from './Integrations'
 import { BackToTop, useSectionReveals } from './ScrollInteractions'
 
 function currentPage() {
@@ -16,7 +17,7 @@ function currentPage() {
 function App() {
   const { t } = useTranslation()
   const [location, setLocation] = useState(() => ({ page: currentPage(), navigated: false }))
-  const { page, navigated } = location
+  const { page, navigated, restoreY } = location
   const header = useRef(null)
   const main = useRef(null)
   const footerEnd = useRef(null)
@@ -40,12 +41,17 @@ function App() {
   }, [page])
 
   useLayoutEffect(() => {
-    let pathname = window.location.pathname
+    const positions = new Map()
 
-    function updateRoute() {
-      pathname = window.location.pathname
-      setLocation({ page: currentPage(), navigated: true })
+    function ensureEntry() {
+      const state = window.history.state
+      if (state?.fuaEntry) return state.fuaEntry
+      const entry = crypto.randomUUID()
+      window.history.replaceState({ ...state, fuaEntry: entry }, '')
+      return entry
     }
+
+    let activeEntry = ensureEntry()
 
     function followLink(event) {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -53,15 +59,23 @@ function App() {
       if (!link || link.target || link.hasAttribute('download')) return
       const url = new URL(link.href)
       if (url.origin !== window.location.origin || !Object.values(routes).includes(url.pathname)) return
-      if (url.hash && url.pathname === window.location.pathname) return
+      if (link.getAttribute('href') === '#main') return
 
       event.preventDefault()
-      if (url.href !== window.location.href) window.history.pushState(null, '', url)
-      updateRoute()
+      if (url.href !== window.location.href) {
+        positions.set(activeEntry, window.scrollY)
+        activeEntry = crypto.randomUUID()
+        window.history.pushState({ fuaEntry: activeEntry }, '', url)
+      }
+      setLocation({ page: currentPage(), navigated: true })
     }
 
     function followHistory() {
-      if (pathname !== window.location.pathname) updateRoute()
+      positions.set(activeEntry, window.scrollY)
+      const nextEntry = ensureEntry()
+      if (activeEntry === nextEntry) return
+      activeEntry = nextEntry
+      setLocation({ page: currentPage(), navigated: true, restoreY: positions.get(activeEntry) })
     }
 
     document.addEventListener('click', followLink)
@@ -86,7 +100,8 @@ function App() {
       }
     }
     if (navigated) main.current.focus({ preventScroll: true })
-    if (anchor) anchor.scrollIntoView({ behavior: 'instant' })
+    if (restoreY !== undefined) window.scrollTo({ top: restoreY, behavior: 'instant' })
+    else if (anchor) anchor.scrollIntoView({ behavior: 'instant' })
     else if (navigated) window.scrollTo({ top: 0, behavior: 'instant' })
   }, [location])
 
@@ -96,12 +111,12 @@ function App() {
   }, [page, t])
 
   return (
-    <>
+    <IntegrationDialogs location={location}>
       <Header key={page} page={page} ref={header} />
       <main id="main" ref={main} tabIndex={-1}><Page /></main>
       <Footer page={page} endRef={footerEnd} />
       <BackToTop header={header} footerEnd={footerEnd} />
-    </>
+    </IntegrationDialogs>
   )
 }
 

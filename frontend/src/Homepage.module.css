@@ -25,8 +25,7 @@
 .hero h1 span { display: block; }
 .hero h1 span:last-child { color: var(--orange-ink); }
 .heroCopy { min-width: 0; container-type: inline-size; }
-:global(html:lang(de)) .hero h1 { font-size: clamp(1rem, 17cqi, 7rem); }
-:global(html:lang(fr)) .hero h1 { font-size: clamp(1rem, 12.5cqi, 7rem); }
+:global(html:lang(de)) .hero h1 { font-size: clamp(1rem, 17cqi, 7rem); line-height: 1.03; letter-spacing: -.045em; }
 .intro { max-width: 22rem; font-size: clamp(1.02rem, 1.55vw, 1.35rem); font-weight: 550; line-height: 1.45; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: 1.65rem; }
 .heroFigure { min-width: 0; align-self: center; padding-right: .55rem; }
@@ -62,6 +61,7 @@
 .category { position: absolute; left: .7rem; bottom: .7rem; padding: .3rem .72rem; max-width: calc(100% - 1.4rem); overflow-wrap: anywhere; border-radius: 5rem; background: var(--pink); font-size: .67rem; font-weight: 800; }
 .category[data-color='yellow'] { background: var(--yellow); }
 .category[data-color='orange'] { background: var(--orange-tint); }
+.category[data-upcoming] { background: var(--yellow); }
 .eventCard h3 { margin-top: .85rem; overflow-wrap: anywhere; }
 .eventCard .textLink { margin-top: auto; }
 .eventCard p { font-size: .78rem; color: var(--leaf); margin: .45rem 0 .4rem; font-weight: 600; }
@@ -94,11 +94,6 @@
 .footerBottom { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1rem; font-size: .71rem; font-weight: 650; border-top: 1px solid var(--line); }
 
 
-.dialog { width: min(35rem, calc(100% - 2rem)); padding: clamp(1.25rem, 4vw, 2.15rem); border: 0; border-radius: 1.4rem; background: var(--cream); color: var(--green); }
-.dialog::backdrop { background: var(--backdrop); }
-.dialog form { display: flex; justify-content: end; margin-bottom: .7rem; }
-.dialog h2 { font-size: clamp(2.25rem, 6vw, 3.75rem); margin-bottom: .65rem; }
-.dialog p + p { margin-top: .6rem; }
 
 @media (max-width: 1040px) {
   .donationRays { right: -1.9em; top: -.25em; opacity: .7; }
@@ -146,4 +141,42 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .heroPhoto img, .eventImage img { transition: transform var(--motion-photo-duration) var(--motion-ease-out); }
   .heroPhoto:hover img, .eventCard:hover .eventImage img { transform: translateY(-.2rem) scale(1.035); }
+}
+
+.header { transition: transform .25s var(--motion-ease-out); }
+.header[data-hidden='true']:not(:focus-within) { transform: translateY(-100%); }
+.languageControl::after { top: 1.07rem; }
+.languageOptions {
+  position: absolute;
+  inset: calc(100% + .45rem) 0 auto auto;
+  min-width: max(100%, 9rem);
+  margin: 0;
+  padding: .3rem;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 1.05rem;
+  background: var(--cream);
+  box-shadow: 0 .5rem 1.25rem rgb(11 61 46 / .13);
+}
+.languageOptions button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: .25rem .65rem;
+  border: 0;
+  border-radius: .65rem;
+  background: transparent;
+  text-align: start;
+  font-weight: 650;
+}
+.languageOptions button[aria-current] { background: var(--yellow); }
+.languageOptions button:hover { background: var(--pink); }
+.eventGrid { align-items: start; }
+@media (max-width: 920px) {
+  .languageControl { display: grid; justify-items: start; }
+  .languageIcon { top: .9rem; }
+  .languageOptions { position: static; margin-top: .45rem; }
 }

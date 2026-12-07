@@ -98,8 +98,10 @@ h3 { font-size: clamp(1.55rem, 2.4vw, 2.35rem); line-height: 1.08; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  [data-reveal-pending]:not(:focus-within) { opacity: 0; }
+
   [data-reveal][data-revealed] {
-    animation: section-reveal var(--motion-reveal-duration) var(--motion-ease-out);
+    animation: section-reveal var(--motion-reveal-duration) var(--motion-ease-out) both;
   }
 
   [data-reveal][data-revealed]:focus-within {
@@ -108,7 +110,7 @@ h3 { font-size: clamp(1.55rem, 2.4vw, 2.35rem); line-height: 1.08; }
   }
 
   @keyframes section-reveal {
-    from { opacity: .76; transform: translateY(.5rem); }
+    from { opacity: 0; transform: translateY(1.5rem); }
     to { opacity: 1; transform: translateY(0); }
   }
 }

@@ -5,23 +5,30 @@ export function useSectionReveals(main, page) {
   useEffect(() => {
     if (!window.IntersectionObserver) return
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const revealInset = 64
     const sections = main.current.querySelectorAll('[data-reveal]')
     let observer
 
     function observeSections() {
       observer?.disconnect()
-      if (motionPreference.matches) return
+      if (motionPreference.matches) {
+        for (const section of sections) delete section.dataset.revealPending
+        return
+      }
 
       observer = new IntersectionObserver((entries, activeObserver) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue
+          delete entry.target.dataset.revealPending
           entry.target.dataset.revealed = ''
           activeObserver.unobserve(entry.target)
         }
-      })
+      }, { rootMargin: `0px 0px -${revealInset}px 0px` })
 
       for (const section of sections) {
-        if (!section.hasAttribute('data-revealed')) observer.observe(section)
+        if (section.hasAttribute('data-revealed')) continue
+        if (section.getBoundingClientRect().top >= window.innerHeight - revealInset) section.dataset.revealPending = ''
+        observer.observe(section)
       }
     }
 
@@ -29,6 +36,7 @@ export function useSectionReveals(main, page) {
     motionPreference.addEventListener('change', observeSections)
     return () => {
       observer?.disconnect()
+      for (const section of sections) delete section.dataset.revealPending
       motionPreference.removeEventListener('change', observeSections)
     }
   }, [main, page])

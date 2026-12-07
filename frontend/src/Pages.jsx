@@ -1,7 +1,8 @@
 import React from 'react'
-import { useTranslation } from 'react-i18next'
-import { publicDetails, routes, waysToJoin } from './content'
+import { Trans, useTranslation } from 'react-i18next'
+import { pillars, publicDetails, routes, waysToJoin } from './content'
 import { Rays } from './Homepage'
+import { DonationEmbed, IntegrationAction, LumaEvents, SocialLinks } from './Integrations'
 import styles from './Pages.module.css'
 
 function Intro({ page, children }) {
@@ -16,6 +17,15 @@ function Intro({ page, children }) {
   )
 }
 
+const founders = { lys: 'Lys Silva', roman: 'Roman Bogach' }
+const imageBase = import.meta.env.BASE_URL + 'images/'
+
+function EditorialImage({ name, className = '' }) {
+  return <div className={`${styles.editorialImage} ${className}`} data-reveal>
+    <img src={imageBase + name} alt="" width="680" height="454" loading="lazy" decoding="async" />
+  </div>
+}
+
 function About() {
   const { t } = useTranslation()
   return (
@@ -25,22 +35,45 @@ function About() {
       </div>
       <div className={`wrap ${styles.aboutBody}`}>
         <div className={styles.purpose} data-reveal>
-          {['mission', 'vision'].map((item) => (
-            <section key={item}>
-              <h2>{t(`pages.about.${item}.title`)}</h2>
-              <p>{t(`pages.about.${item}.body`)}</p>
-            </section>
-          ))}
+          <section>
+            <h2>{t('pages.about.story')}</h2>
+            <p>{t('pages.about.history.0')}</p>
+            <p><Trans i18nKey="pages.about.history.1" components={{ origin: <em lang="pt-BR" /> }} /></p>
+          </section>
+          <section>
+            <h2>{t('pages.about.approach')}</h2>
+            <p>{t('pages.about.criteria')}</p>
+          </section>
         </div>
         <section className={styles.values} data-reveal>
-          <h2>{t('pages.about.values')}</h2>
-          <ul>{['community', 'dialogue', 'diversity', 'inclusion'].map((value) => (
-            <li key={value}>{t(`pages.about.${value}`)}</li>
-          ))}</ul>
+          <h2>{t('pages.about.pillars')}</h2>
+          <div className={styles.pillarGrid}>
+            {pillars.map((id) => (
+              <article key={id} className={styles.pillarCard} data-reveal>
+                <EditorialImage name={`pillar-${id}.webp`} />
+                <h3>{t(`pillars.${id}.title`)}</h3>
+                <p>{t(`pillars.${id}.body`)}</p>
+              </article>
+            ))}
+          </div>
         </section>
         <section className={styles.team} data-reveal>
-          <h2>{t('pages.about.team.title')}</h2>
-          <p>{t('pages.about.team.body')}</p>
+          <h2>{t('pages.about.founders')}</h2>
+          <div className={styles.foundersPhoto}>
+            <img src={imageBase + 'fua-founders.webp'}
+              srcSet={`${imageBase}fua-founders-small.webp 640w, ${imageBase}fua-founders.webp 1280w`}
+              sizes="(max-width: 820px) 90vw, 45vw" width="1280" height="854"
+              loading="lazy" decoding="async" alt={t('pages.about.photo')} />
+          </div>
+          <div className={styles.bios}>
+            {Object.entries(founders).map(([id, name]) => (
+              <div key={id}>
+                <h3>{name}</h3>
+                <p className={styles.role}>{t(`pages.about.${id}.role`)}</p>
+                <p>{t(`pages.about.${id}.bio`)}</p>
+              </div>
+            ))}
+          </div>
         </section>
       </div>
     </>
@@ -51,14 +84,16 @@ function Events() {
   const { t } = useTranslation()
   return (
     <div className={`wrap ${styles.eventsPage}`}>
-      <Intro page="events" />
+      <div className={styles.eventsHeading}>
+        <Intro page="events" />
+        <EditorialImage name="community-table.webp" />
+      </div>
       <section className={styles.agenda} data-reveal>
-        <h2>{t('events.title')}</h2>
-        <div>
-          {publicDetails.eventsUrl
-            ? <a className="button" href={publicDetails.eventsUrl}>{t('pages.events.calendar')}</a>
-            : <p>{t('events.empty')}</p>}
+        <div className={styles.agendaHeader}>
+          <h2>{t('events.calendar')}</h2>
+          <IntegrationAction provider="events" className="button button-outline">{t('events.openingAction')}</IntegrationAction>
         </div>
+        <LumaEvents calendar />
       </section>
       <a className="button button-outline" href={routes['get-involved']}>{t('hero.join')}</a>
     </div>
@@ -67,45 +102,68 @@ function Events() {
 
 function GetInvolved() {
   const { t } = useTranslation()
+  const key = 'pages.get-involved'
+  const email = `mailto:${publicDetails.email}`
+  const participationLinks = {
+    story: [email, 'pages.contact.action'],
+    spread: [routes.contact + '#social', 'social.follow'],
+    member: [email, 'pages.contact.action'],
+  }
+
   return (
-    <div className={styles.involved}>
-      <div className={`wrap ${styles.involvedLayout}`}>
-        <Intro page="get-involved">
-          <a className="button" href={routes.contact}>{t('pages.contact.action')}</a>
-        </Intro>
-        <div className={styles.involvedRows}>
-          {waysToJoin.map((way) => (
-            <section key={way} data-reveal>
-              <h2>{t(`involved.${way}.title`)}</h2>
-              <p>{t(`involved.${way}.description`)}</p>
-            </section>
-          ))}
+    <>
+      <div className={styles.involved}>
+        <div className={`wrap ${styles.involvedLayout}`}>
+          <Intro page="get-involved" />
+          <EditorialImage name="making-together.webp" />
         </div>
       </div>
-    </div>
+      <div className={`wrap ${styles.participationContent}`}>
+        <section className={styles.involvedRows} data-reveal>
+          <h2>{t(`${key}.ways`)}</h2>
+          {waysToJoin.map((way) => {
+            const link = participationLinks[way]
+            return (
+              <div key={way} className={styles.participationRow} data-reveal>
+                <h3>{t(`${key}.${way}.title`)}</h3>
+                <p>{t(`${key}.${way}.body`)}</p>
+                {link
+                  ? <a href={link[0]}>{t(link[1])}</a>
+                  : <IntegrationAction provider={way === 'events' ? 'events' : 'donate'}>
+                      {t(way === 'events' ? 'hero.events' : 'nav.donate')}
+                    </IntegrationAction>}
+              </div>
+            )
+          })}
+        </section>
+        <section id="volunteer" data-reveal>
+          <h2>{t(`${key}.volunteer`)}</h2>
+          <p>{t(`${key}.volunteerBody`)}</p>
+          <a className="button" href={publicDetails.volunteerFormUrl || email}>{t(`${key}.volunteerAction`)}</a>
+        </section>
+        <section id="partners" data-reveal>
+          <h2>{t(`${key}.partners`)}</h2>
+          <p>{t(`${key}.partnersIntro`)}</p>
+          <ul>{t(`${key}.partnerList`, { returnObjects: true }).map((item) => <li key={item}>{item}</li>)}</ul>
+          <a className="button button-outline" href={email}>{t(`${key}.partnerAction`)}</a>
+        </section>
+      </div>
+    </>
   )
 }
 
-const donationMethods = [
-  ['donationFormUrl', 'form'],
-  ['paymentUrl', 'payment'],
-  ['twintUrl', 'twint'],
-]
-
 function Donate() {
   const { t } = useTranslation()
-  const availableMethods = donationMethods.filter(([key]) => publicDetails[key])
   return (
     <div className={styles.donate}>
       <div className={`wrap ${styles.donateLayout}`}>
-        <Intro page="donate"><Rays className={styles.donateRays} /></Intro>
+        <div className={styles.donateIntro}>
+          <Intro page="donate" />
+          <EditorialImage name="many-voices.webp" />
+        </div>
         <section className={styles.donationPanel} data-reveal>
           <h2>{t('pages.donate.methods')}</h2>
-          {availableMethods.length ? (
-            <ul>{availableMethods.map(([key, label]) => (
-              <li key={key}><a className="button" href={publicDetails[key]}>{t(`pages.donate.${label}`)}</a></li>
-            ))}</ul>
-          ) : <p>{t('pages.donate.unavailable')}</p>}
+          <DonationEmbed />
         </section>
       </div>
     </div>
@@ -119,10 +177,9 @@ function Contact() {
       <Intro page="contact" />
       <section className={styles.contactPanel} data-reveal>
         <h2>{t('pages.contact.email')}</h2>
-        {publicDetails.email
-          ? <a className="button" href={`mailto:${publicDetails.email}`}>{publicDetails.email}</a>
-          : <p>{t('pages.contact.unavailable')}</p>}
+        <a className="button" href={`mailto:${publicDetails.email}`}>{publicDetails.email}</a>
         <p className={styles.location}>{t('footer.location')}</p>
+        <div id="social"><SocialLinks /></div>
         <Rays className={styles.contactRays} />
       </section>
     </div>
