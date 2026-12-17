@@ -47,6 +47,7 @@ When publication is approved, import the GitHub repository in Vercel and use the
 
 | Setting | Value |
 | --- | --- |
+| Production Branch | `main` |
 | Root Directory | `frontend` |
 | Framework Preset | Vite |
 | Install Command | `npm ci` |

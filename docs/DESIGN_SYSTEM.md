@@ -24,6 +24,7 @@ The brand board cites Cooper as a display reference and Montserrat for body text
 - The supplied transparent primary lockup includes the original tagline and is suitable for large display. The compact wordmark remains in the header and footer at their established sizes.
 - The updated identity board confirms the existing palette and shows a reversed wordmark, a round profile mark and the brand themes **Community**, **Dialogue**, **Diversity** and **Inclusion**. Reserve the supplied LinkedIn profile mark for its profile context. Keep the board as a reference.
 - The Home uses an organic hero crop and rounded illustrative photographs. The About page presents the supplied founder photograph in a responsive WebP frame with translated alt text. Keep original client references outside production assets.
+- Replace illustrative review images with approved community photography when available. Provide translated alt text for informative images.
 
 ## Spacing and layout
 
