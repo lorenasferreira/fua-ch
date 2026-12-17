@@ -256,6 +256,14 @@ export function IntegrationAction({ provider, children, className }) {
   )
 }
 
+function onBackdrop(event) {
+  const dialog = event.currentTarget
+  if (event.target !== dialog) return false
+  const rect = dialog.getBoundingClientRect()
+  return event.clientX < rect.left || event.clientX >= rect.right ||
+    event.clientY < rect.top || event.clientY >= rect.bottom
+}
+
 export function IntegrationDialogs({ children, location }) {
   const { t, i18n } = useTranslation()
   const [request, setRequest] = useState(null)
@@ -265,6 +273,7 @@ export function IntegrationDialogs({ children, location }) {
   const trigger = useRef(null)
   const requestId = useRef(0)
   const titleId = useId()
+  const startedOutside = useRef(false)
 
   function open(nextProvider, link) {
     trigger.current = link
@@ -285,7 +294,13 @@ export function IntegrationDialogs({ children, location }) {
   return (
     <IntegrationContext.Provider value={open}>
       {children}
-      <dialog ref={dialog} className={styles.integrationDialog} aria-labelledby={titleId} closedby="any"
+      <dialog ref={dialog} className={styles.integrationDialog} aria-labelledby={titleId}
+        onPointerDown={(event) => { startedOutside.current = event.button === 0 && onBackdrop(event) }}
+        onPointerCancel={() => { startedOutside.current = false }}
+        onClick={(event) => {
+          if (startedOutside.current && onBackdrop(event)) event.currentTarget.close()
+          startedOutside.current = false
+        }}
         onClose={() => {
           if (dialog.current.open) return
           setRequest(null)
@@ -311,5 +326,49 @@ export function IntegrationDialogs({ children, location }) {
         </>}
       </dialog>
     </IntegrationContext.Provider>
+  )
+}
+
+export function NewsletterForm() {
+  const { t } = useTranslation()
+  const host = useRef(null)
+  const [status, setStatus] = useState('loading')
+
+  useEffect(() => {
+    const target = host.current
+    const timeout = window.setTimeout(() => setStatus('failed'), loadTimeout)
+    const observer = new MutationObserver(() => {
+      if (!target.querySelector('form')) return
+      window.clearTimeout(timeout)
+      observer.disconnect()
+      setStatus('ready')
+    })
+    observer.observe(target, { subtree: true, childList: true })
+
+    const src = 'https://assets.mailerlite.com/js/universal.js'
+    if (!document.querySelector(`script[src="${src}"]`)) {
+      window.ml ||= function () {
+        (window.ml.q ||= []).push(arguments)
+      }
+      const script = document.createElement('script')
+      script.async = true
+      script.src = src
+      script.onerror = () => setStatus('failed')
+      document.head.append(script)
+      window.ml('account', '2872594')
+    }
+    return () => {
+      window.clearTimeout(timeout)
+      observer.disconnect()
+    }
+  }, [])
+
+  return (
+    <div className={styles.newsletterForm}>
+      <div role="status">{status !== 'ready' && <p>{t(`embed.${status}`)}</p>}</div>
+      {status === 'failed' && <button type="button" className="button button-outline"
+        onClick={() => window.location.reload()}>{t('embed.retry')}</button>}
+      <div ref={host} className="ml-embedded" data-form="FyAqSl" lang="en" />
+    </div>
   )
 }

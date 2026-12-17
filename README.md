@@ -4,7 +4,7 @@ Fuá’s institutional website introduces its community focus in Zürich and pro
 
 The client review covers six responsive pages and a branded page for unknown routes. English is the default, with Swiss Standard German also available. The browser remembers the selected language. French resources are retained for future use. An existing French browser preference falls back to English.
 
-The site uses the client’s institutional content and founders’ photo. Events use Luma. RaiseNow handles donations and membership through separate solutions. Volunteer applications use Typeform. The Contact newsletter remains hidden pending both MailerLite snippets. See [integration configuration and limitations](docs/INTEGRATIONS.md) and the [client review checklist](docs/CONTENT_CHECKLIST.md).
+The site uses the client’s institutional content and founders’ photo. Events use Luma. RaiseNow handles donations and membership through separate solutions. Volunteer applications use Typeform. Contact loads the MailerLite Fuá Compass signup on first visit. Home retains its three custom cards. The Events page updates automatically through Luma. See [integration configuration and limitations](docs/INTEGRATIONS.md) and the [client review checklist](docs/CONTENT_CHECKLIST.md).
 
 ## Review status
 

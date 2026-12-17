@@ -2,7 +2,7 @@ import React from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { pillars, publicDetails, routes, waysToJoin } from './content'
 import { Rays } from './Homepage'
-import { DonationEmbed, IntegrationAction, LumaEvents, SocialLinks } from './Integrations'
+import { DonationEmbed, IntegrationAction, LumaEvents, NewsletterForm, SocialLinks } from './Integrations'
 import styles from './Pages.module.css'
 
 function Intro({ page, children }) {
@@ -175,16 +175,23 @@ function Donate() {
   )
 }
 
-// Pass the official MailerLite form here once both snippets have been reviewed.
-function Newsletter({ children }) {
+// Moving or remounting the provider iframe interrupts reCAPTCHA.
+export function Newsletter({ active }) {
+  const [visited, setVisited] = React.useState(active)
+  React.useEffect(() => {
+    if (active) setVisited(true)
+  }, [active])
   const { t } = useTranslation()
-  if (!children) return null
   return (
-    <section className={`${styles.contactPanel} ${styles.newsletter}`} aria-labelledby="newsletter-title">
-      <h2 id="newsletter-title">{t('pages.contact.newsletter.title')}</h2>
-      <p>{t('pages.contact.newsletter.intro')}</p>
-      {children}
-    </section>
+    <div className="wrap" hidden={!active}>
+      {(visited || active) && <section className={`${styles.contactPanel} ${styles.newsletter}`} aria-labelledby="newsletter-title">
+        <div>
+          <h2 id="newsletter-title">{t('pages.contact.newsletter.title')}</h2>
+          <p>{t('pages.contact.newsletter.intro')}</p>
+        </div>
+        <NewsletterForm />
+      </section>}
+    </div>
   )
 }
 
@@ -200,7 +207,6 @@ function Contact() {
         <div id="social"><SocialLinks /></div>
         <Rays className={styles.contactRays} />
       </section>
-      <Newsletter />
     </div>
   )
 }

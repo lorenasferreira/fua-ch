@@ -5,7 +5,7 @@ import './global.css'
 import './i18n'
 import { routes } from './content'
 import { Footer, Header, Homepage } from './Homepage'
-import { pages } from './Pages'
+import { Newsletter, pages } from './Pages'
 import { IntegrationDialogs } from './Integrations'
 import { BackToTop, useSectionReveals } from './ScrollInteractions'
 
@@ -113,7 +113,10 @@ function App() {
   return (
     <IntegrationDialogs location={location}>
       <Header key={page} page={page} ref={header} />
-      <main id="main" ref={main} tabIndex={-1}><Page /></main>
+      <main id="main" ref={main} tabIndex={-1}>
+        <Page />
+        <Newsletter active={page === 'contact'} />
+      </main>
       <Footer page={page} endRef={footerEnd} />
       <BackToTop header={header} footerEnd={footerEnd} />
     </IntegrationDialogs>
