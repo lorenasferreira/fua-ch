@@ -107,7 +107,11 @@ function GetInvolved() {
   const participationLinks = {
     story: [email, 'pages.contact.action'],
     spread: [routes.contact + '#social', 'social.follow'],
-    member: [email, 'pages.contact.action'],
+  }
+  const actions = {
+    events: ['events', 'hero.events'],
+    member: ['membership', key + '.member.action'],
+    support: ['donate', 'nav.donate'],
   }
 
   return (
@@ -127,10 +131,11 @@ function GetInvolved() {
               <div key={way} className={styles.participationRow} data-reveal>
                 <h3>{t(`${key}.${way}.title`)}</h3>
                 <p>{t(`${key}.${way}.body`)}</p>
+                {way === 'member' && <ul>{t(`${key}.member.benefits`, { returnObjects: true }).map((item) => <li key={item}>{item}</li>)}</ul>}
                 {link
                   ? <a href={link[0]}>{t(link[1])}</a>
-                  : <IntegrationAction provider={way === 'events' ? 'events' : 'donate'}>
-                      {t(way === 'events' ? 'hero.events' : 'nav.donate')}
+                  : <IntegrationAction provider={actions[way][0]}>
+                      {t(actions[way][1])}
                     </IntegrationAction>}
               </div>
             )
@@ -139,7 +144,7 @@ function GetInvolved() {
         <section id="volunteer" data-reveal>
           <h2>{t(`${key}.volunteer`)}</h2>
           <p>{t(`${key}.volunteerBody`)}</p>
-          <a className="button" href={publicDetails.volunteerFormUrl || email}>{t(`${key}.volunteerAction`)}</a>
+          <IntegrationAction className="button" provider="volunteer">{t(`${key}.volunteerAction`)}</IntegrationAction>
         </section>
         <section id="partners" data-reveal>
           <h2>{t(`${key}.partners`)}</h2>
@@ -170,6 +175,19 @@ function Donate() {
   )
 }
 
+// Pass the official MailerLite form here once both snippets have been reviewed.
+function Newsletter({ children }) {
+  const { t } = useTranslation()
+  if (!children) return null
+  return (
+    <section className={`${styles.contactPanel} ${styles.newsletter}`} aria-labelledby="newsletter-title">
+      <h2 id="newsletter-title">{t('pages.contact.newsletter.title')}</h2>
+      <p>{t('pages.contact.newsletter.intro')}</p>
+      {children}
+    </section>
+  )
+}
+
 function Contact() {
   const { t } = useTranslation()
   return (
@@ -182,6 +200,7 @@ function Contact() {
         <div id="social"><SocialLinks /></div>
         <Rays className={styles.contactRays} />
       </section>
+      <Newsletter />
     </div>
   )
 }

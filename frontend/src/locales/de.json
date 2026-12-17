@@ -116,8 +116,14 @@
         "body": "Folge uns, teile unsere Veranstaltungen und bring jemanden aus deinem Freundeskreis, von der Arbeit oder aus der Nachbarschaft mit."
       },
       "member": {
-        "title": "Werde Mitglied.",
-        "body": "Mitglieder unterstützen Fuá und bestimmen an der Generalversammlung mit, in welche Richtung sich der Verein entwickelt."
+        "title": "Werde Mitglied",
+        "body": "Mitglieder unterstützen Fuá und bestimmen an der Generalversammlung mit, in welche Richtung sich der Verein entwickelt. Als Mitglied kannst du:",
+        "benefits": [
+          "an der jährlichen Generalversammlung abstimmen und mitbestimmen, wie sich Fuá weiterentwickelt",
+          "dich vor allen anderen für Veranstaltungen anmelden und so der Warteliste zuvorkommen",
+          "regelmässig erfahren, woran wir arbeiten"
+        ],
+        "action": "Mitglied werden"
       },
       "support": {
         "title": "Unterstütze uns finanziell.",
@@ -147,7 +153,11 @@
       "title": "Reden wir.",
       "intro": "Hast du eine Frage zu Fuá oder eine Idee für eine Zusammenarbeit? Hier findest du unsere Kontaktdaten.",
       "email": "E-Mail",
-      "action": "Kontakt aufnehmen"
+      "action": "Kontakt aufnehmen",
+      "newsletter": {
+        "title": "Fuá-Newsletter",
+        "intro": "Erhalte Neuigkeiten von Fuá und Einladungen zu unseren Veranstaltungen per E-Mail."
+      }
     },
     "notFound": {
       "title": "Seite nicht gefunden",
@@ -170,7 +180,11 @@
     }
   },
   "embed": {
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "loading": "Das Formular wird geladen…",
+    "failed": "Das Formular konnte nicht geladen werden.",
+    "membership": "Mitgliedsbeitrag bei RaiseNow bezahlen (neuer Tab)",
+    "volunteer": "Formular bei Typeform öffnen (neuer Tab)"
   },
   "social": {
     "follow": "Fuá folgen"

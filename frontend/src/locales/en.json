@@ -116,8 +116,14 @@
         "body": "Follow us, share our events, and bring a friend, a colleague or a neighbour."
       },
       "member": {
-        "title": "Become a member.",
-        "body": "Members support Fuá and have a say in its direction at the General Assembly."
+        "title": "Become a member",
+        "body": "Members support Fuá and have a say in its direction at the General Assembly. As a member you:",
+        "benefits": [
+          "vote at our annual general meeting and shape where Fuá goes next",
+          "get first access to registration for events, so you're ahead of the waitlist",
+          "receive regular updates on what we're building"
+        ],
+        "action": "Join us"
       },
       "support": {
         "title": "Support us financially.",
@@ -147,7 +153,11 @@
       "title": "Let’s talk.",
       "intro": "Have a question about Fuá or an idea for working together? This is where you can find our contact details.",
       "email": "Email",
-      "action": "Get in touch"
+      "action": "Get in touch",
+      "newsletter": {
+        "title": "Fuá newsletter",
+        "intro": "Get news from Fuá and invitations to our events by email."
+      }
     },
     "notFound": {
       "title": "Page not found",
@@ -170,7 +180,11 @@
     }
   },
   "embed": {
-    "retry": "Try again"
+    "retry": "Try again",
+    "loading": "Loading form…",
+    "failed": "The form could not be loaded.",
+    "membership": "Pay membership dues on RaiseNow (new tab)",
+    "volunteer": "Open the form on Typeform (new tab)"
   },
   "social": {
     "follow": "Follow Fuá"

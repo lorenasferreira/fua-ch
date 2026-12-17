@@ -32,7 +32,7 @@ function LumaFrame({ src, title, onStatus, loading, onRegistration }) {
     onLoad={() => onStatus('ready')} onError={() => onStatus('failed')} />
 }
 
-function DonationForm({ url, onStatus }) {
+function RaiseNowForm({ url, onStatus }) {
   const mount = useRef(null)
 
   useEffect(() => {
@@ -70,6 +70,55 @@ function DonationForm({ url, onStatus }) {
   return <div ref={mount} className={styles.formMount} />
 }
 
+let typeformScript
+
+function loadTypeform() {
+  if (!typeformScript) {
+    typeformScript = new Promise((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = 'https://embed.typeform.com/next/embed.js'
+      script.onload = () => resolve(window.tf)
+      script.onerror = () => {
+        script.remove()
+        typeformScript = undefined
+        reject(new Error('Typeform unavailable'))
+      }
+      document.head.append(script)
+    })
+  }
+  return typeformScript
+}
+
+function VolunteerForm({ onStatus }) {
+  const mount = useRef(null)
+  useEffect(() => {
+    let active = true
+    let widget
+    const timeout = window.setTimeout(() => onStatus('failed'), loadTimeout)
+    loadTypeform().then((tf) => {
+      if (!active) return
+      const formId = publicDetails.volunteerFormUrl.split('/').pop()
+      widget = tf.createWidget(formId, {
+        container: mount.current,
+        inlineOnMobile: true,
+        autoFocus: false,
+        onReady() {
+          window.clearTimeout(timeout)
+          if (active) onStatus('ready')
+        },
+      })
+    }).catch(() => {
+      if (active) onStatus('failed')
+    })
+    return () => {
+      active = false
+      window.clearTimeout(timeout)
+      widget?.unmount()
+    }
+  }, [onStatus])
+  return <div className={styles.volunteerForm} ref={mount} />
+}
+
 function ProviderEmbed({ copy, children, className }) {
   const { t } = useTranslation()
   const [status, setStatus] = useState('loading')
@@ -94,6 +143,7 @@ function CalendarLinks() {
   const googleUrl = new URL('https://calendar.google.com/calendar/render')
   googleUrl.search = new URLSearchParams({
     action: 'TEMPLATE',
+    ctz: 'Europe/Zurich',
     text: luma.eventTitle,
     dates: `${start}/${end}`,
     details: luma.eventUrl,
@@ -152,7 +202,7 @@ export function DonationEmbed() {
   const url = donationUrl(i18n.resolvedLanguage)
   return (
     <ProviderEmbed copy="pages.donate" className={styles.donationEmbed}>
-      {(setStatus) => <DonationForm key={url} url={url} onStatus={setStatus} />}
+      {(setStatus) => <RaiseNowForm key={url} url={url} onStatus={setStatus} />}
     </ProviderEmbed>
   )
 }
@@ -177,12 +227,27 @@ export function SocialLinks() {
   )
 }
 
+const dialogTitles = {
+  events: 'events.title',
+  donate: 'pages.donate.methods',
+  membership: 'pages.get-involved.member.title',
+  volunteer: 'pages.get-involved.volunteerAction',
+}
+
+function externalFormUrl(provider, language) {
+  if (provider === 'membership') return `${raiseNow.membershipLink}?lng=${language === 'de' ? 'de' : 'en'}`
+  if (provider === 'volunteer') return publicDetails.volunteerFormUrl
+}
+
 const IntegrationContext = createContext(null)
 
 export function IntegrationAction({ provider, children, className }) {
   const open = useContext(IntegrationContext)
+  const { i18n } = useTranslation()
+  const external = externalFormUrl(provider, i18n.resolvedLanguage)
   return (
-    <a className={className} href={provider === 'events' ? routes.events : routes.donate}
+    <a className={className} href={external || routes[provider]}
+      target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}
       aria-haspopup="dialog" onClick={(event) => {
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
         event.preventDefault()
@@ -192,9 +257,10 @@ export function IntegrationAction({ provider, children, className }) {
 }
 
 export function IntegrationDialogs({ children, location }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [request, setRequest] = useState(null)
   const provider = request?.provider
+  const external = externalFormUrl(provider, i18n.resolvedLanguage)
   const dialog = useRef(null)
   const trigger = useRef(null)
   const requestId = useRef(0)
@@ -206,7 +272,10 @@ export function IntegrationDialogs({ children, location }) {
   }
 
   useLayoutEffect(() => {
-    if (request && !dialog.current.open) dialog.current.showModal()
+    if (request && !dialog.current.open) {
+      dialog.current.showModal()
+      dialog.current.scrollTop = 0
+    }
   }, [request])
 
   useLayoutEffect(() => {
@@ -216,7 +285,7 @@ export function IntegrationDialogs({ children, location }) {
   return (
     <IntegrationContext.Provider value={open}>
       {children}
-      <dialog ref={dialog} className={styles.integrationDialog} aria-labelledby={titleId}
+      <dialog ref={dialog} className={styles.integrationDialog} aria-labelledby={titleId} closedby="any"
         onClose={() => {
           if (dialog.current.open) return
           setRequest(null)
@@ -226,8 +295,19 @@ export function IntegrationDialogs({ children, location }) {
           <button autoFocus className="button button-outline" type="submit">{t('nav.close')} <span aria-hidden="true">×</span></button>
         </form>
         {provider && <>
-          <h2 id={titleId}>{t(provider === 'events' ? 'events.title' : 'pages.donate.methods')}</h2>
-          {provider === 'events' ? <LumaEvents key={request.id} /> : <DonationEmbed key={request.id} />}
+          <h2 id={titleId}>{t(dialogTitles[provider])}</h2>
+          {provider === 'events' && <LumaEvents key={request.id} />}
+          {provider === 'donate' && <DonationEmbed key={request.id} />}
+          {external && <>
+            <a className={styles.externalForm} href={external} target="_blank" rel="noopener noreferrer">
+              {t(`embed.${provider}`)}
+            </a>
+            <ProviderEmbed key={request.id} copy="embed">
+              {(setStatus) => provider === 'membership'
+                ? <RaiseNowForm url={external} onStatus={setStatus} />
+                : <VolunteerForm onStatus={setStatus} />}
+            </ProviderEmbed>
+          </>}
         </>}
       </dialog>
     </IntegrationContext.Provider>
