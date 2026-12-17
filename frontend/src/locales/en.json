@@ -11,6 +11,7 @@
     "contact": "Contact",
     "donate": "Donate",
     "skip": "Skip to content",
+    "backToTop": "Back to top",
     "primary": "Main navigation",
     "footer": "Footer navigation",
     "language": "Website language",
@@ -32,31 +33,18 @@
     "first": "A place to",
     "second": "belong.",
     "intro": "Fuá is a community organization in Zürich. We want to make it easier for people from different backgrounds to meet, feel at home and take part in the life of the city.",
-    "more": "Learn more",
-    "details": "Shared meals, creative workshops and cultural gatherings are a few ideas for bringing people together."
+    "more": "Learn more"
   },
   "events": {
     "label": "What’s on",
-    "title": "Upcoming events",
+    "title": "Events on Luma",
     "seeAll": "View all events",
-    "date": "Date to be confirmed",
-    "view": "View event",
-    "viewNamed": "View event: {{title}}",
-    "community-table": {
-      "category": "Community gatherings",
-      "title": "Around the community table",
-      "description": "Imagine a shared table where neighbours can bring a dish, swap stories and get to know one another."
-    },
-    "making-together": {
-      "category": "Workshops",
-      "title": "Making together",
-      "description": "An idea for a hands-on creative workshop where people can try a new craft and share what they make."
-    },
-    "many-voices": {
-      "category": "Cultural events",
-      "title": "Many voices, one city",
-      "description": "An idea for an evening of music and storytelling that makes space for the many cultures of Zürich."
-    }
+    "empty": "There are no events listed at the moment.",
+    "calendar": "Event calendar",
+    "loading": "Loading Luma…",
+    "failed": "The events could not be loaded.",
+    "addCalendar": "Add to calendar",
+    "openingAction": "View the opening event"
   },
   "involved": {
     "first": "Find your",
@@ -77,12 +65,120 @@
   "donate": {
     "label": "Support Fuá",
     "title": "Make a difference.",
-    "description": "Help create more opportunities for people to meet, connect and feel at home in Zürich.",
-    "learn": "Ask about supporting Fuá"
+    "description": "Donations and sponsorship help us keep events accessible to everyone."
   },
   "footer": {
     "explore": "Explore",
     "location": "Zürich, Switzerland",
     "credit": "Developed by {{name}}"
+  },
+  "pages": {
+    "about": {
+      "title": "A place to belong.",
+      "intro": "Fuá exists to make integration a two-way street. We create public forums and informal meeting spaces where immigrants, Swiss residents and local institutions can talk on equal terms, share what works, and name what doesn’t.",
+      "story": "The story behind Fuá",
+      "history": [
+        "Fuá began in 2026, when we, Lys and Roman, both refugees and immigrants, decided to turn our own experience of building a life in Switzerland into something shared.",
+        "In Brazilian Portuguese, <origin>fuá</origin> means a stir, a commotion: the kind of noise that gets people talking. That is the noise we want to make in Switzerland, by opening the conversation about integration, without polite silence."
+      ],
+      "approach": "Integration goes both ways",
+      "criteria": "Swiss law assesses integration through four criteria: respecting public security and order, respecting the values of the Federal Constitution, language skills, and taking part in working life or education. We want to ask, openly and from both sides, what each of these really requires of newcomers and of the society that receives them. And we add a fifth question that matters just as much to us: do people feel they belong, socially and culturally?",
+      "pillars": "Our three pillars",
+      "founders": "Meet the founders",
+      "photo": "Lys Silva and Roman Bogach, the founders of Fuá",
+      "lys": {
+        "role": "Founder & President",
+        "bio": "Lys grew up in Brazil and built her life in Switzerland after leaving Ukraine following the start of Russia’s full-scale invasion in 2022. She has a background in journalism, marketing, programme management and market research across Europe and Latin America. She speaks Portuguese and English, and some German and Ukrainian. She started Fuá to create the kind of space she wished she had found when she arrived."
+      },
+      "roman": {
+        "role": "Co-founder & Treasurer",
+        "bio": "Roman is originally from Ukraine and Lys’s husband! He speaks Ukrainian, Russian, German, Swiss German, English, Portuguese and Mandarin (call him our language guru). At Fuá he looks after the finances, procurement and logistics and, of course, listens and supports when Lys has ideas in the middle of the night!"
+      }
+    },
+    "events": {
+      "title": "Come together.",
+      "intro": "Find Fuá events and register through Luma."
+    },
+    "get-involved": {
+      "title": "Find your place.",
+      "intro": "There are many ways to take part. Come along, share an idea or help make our events possible.",
+      "ways": "Ways to participate",
+      "events": {
+        "title": "Come to our events.",
+        "body": "Join a conversation table, a networking evening, the monthly coffee, a movement session or the Fuá Fest. Everyone is welcome, whether you have been in Switzerland for a week or for a lifetime."
+      },
+      "story": {
+        "title": "Share your story or your expertise.",
+        "body": "Speak on a panel, host a table, or tell us what you wish you had known when you arrived."
+      },
+      "spread": {
+        "title": "Spread the word.",
+        "body": "Follow us, share our events, and bring a friend, a colleague or a neighbour."
+      },
+      "member": {
+        "title": "Become a member.",
+        "body": "Members support Fuá and have a say in its direction at the General Assembly."
+      },
+      "support": {
+        "title": "Support us financially.",
+        "body": "Donations and sponsorship help us keep events accessible to everyone."
+      },
+      "volunteer": "Volunteering",
+      "volunteerBody": "Fuá is run by its board and by volunteers, so extra hands make a real difference. Volunteers can help with events, welcoming guests, communications, photography or translation. No experience is needed, only the wish to build a more connected Switzerland.",
+      "volunteerAction": "Become a volunteer",
+      "partners": "Work with us",
+      "partnersIntro": "Fuá wants to work with:",
+      "partnerList": [
+        "Venues, bookshops and cafés that can host us.",
+        "Companies and employers who want to support their international staff.",
+        "Schools, cultural organisations and other associations.",
+        "Institutions and foundations that share our goals."
+      ],
+      "partnerAction": "Talk to us about partnering"
+    },
+    "donate": {
+      "title": "Make a difference.",
+      "intro": "Donations and sponsorship help Fuá keep events accessible to everyone. Your support helps create spaces where people can meet, share experiences and talk about integration on equal terms.",
+      "methods": "Make a donation",
+      "loading": "Loading the RaiseNow form…",
+      "failed": "The donation form could not be loaded."
+    },
+    "contact": {
+      "title": "Let’s talk.",
+      "intro": "Have a question about Fuá or an idea for working together? This is where you can find our contact details.",
+      "email": "Email",
+      "action": "Get in touch"
+    },
+    "notFound": {
+      "title": "Page not found",
+      "intro": "The page you’re looking for may have moved or the address may be incorrect.",
+      "home": "Back to Home"
+    }
+  },
+  "pillars": {
+    "connect": {
+      "title": "Connect",
+      "body": "Integration is a two-way street. We create places where immigrants and long-time residents actually meet: conversation tables, networking evenings, a monthly coffee, a picnic. Real connections start with real conversations, and we make them easy to start."
+    },
+    "belong": {
+      "title": "Belong",
+      "body": "Belonging is not a favour granted to newcomers. It is something we build together. We want everyone to feel seen and heard, and to be recognised for the whole person they are, not only for where they come from. We talk about this openly, even when it is uncomfortable."
+    },
+    "thrive": {
+      "title": "Thrive",
+      "body": "Arriving is only the first step. We want people to grow here, in their careers, their ideas, their language skills and their communities. We make space for entrepreneurs, learners, artists and newcomers, and for the people who open doors for them. When immigrants thrive, Switzerland thrives with them."
+    }
+  },
+  "embed": {
+    "retry": "Try again"
+  },
+  "social": {
+    "follow": "Follow Fuá"
+  },
+  "homeEvents": {
+    "title": "Events",
+    "opening": "Opening event",
+    "view": "View event",
+    "comingSoon": "Coming soon"
   }
 }

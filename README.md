@@ -1,8 +1,33 @@
 # Fuá
 
-Fuá’s Home page introduces its community focus in Zürich. About, events, participation, support and contact are sections of the Home page. The review uses illustrative photography and three example event previews.
+Fuá’s institutional website introduces its community focus in Zürich and provides pages for events, participation, donations and contact.
 
-The site uses React, Vite and i18next. English is the default, with German and French available through the language selector. The browser remembers the selection. Contact and support inquiries use Fuá’s official email.
+The client review covers six responsive pages and a branded page for unknown routes. English is the default, with Swiss Standard German also available. The browser remembers the selected language. French resources are retained for future use. An existing French browser preference falls back to English.
+
+The site uses the client’s institutional content and founders’ photo. Events link to Luma and online donations use RaiseNow. See [integration configuration and limitations](docs/INTEGRATIONS.md) and the [client review checklist](docs/CONTENT_CHECKLIST.md).
+
+## Pages
+
+| Page | Route |
+| --- | --- |
+| Home | `/` |
+| About Us | `/about` |
+| Events | `/events` |
+| Get Involved | `/get-involved` |
+| Donate | `/donate` |
+| Contact | `/contact` |
+
+## Project structure
+
+| Location | Contents |
+| --- | --- |
+| `frontend/` | React and Vite app, npm lockfile and Vercel configuration |
+| `frontend/src/locales/` | English, German and French copy managed with i18next |
+| `frontend/src/content.js` | Route definitions and confirmed public URLs and email |
+| `frontend/src/assets/` | Fuá brand artwork |
+| `frontend/public/images/` | Home photography and optimized founder portraits |
+| `frontend/src/tokens.css` | Shared colors, typography and layout tokens |
+| `docs/` | [Design system](docs/DESIGN_SYSTEM.md), [content checklist](docs/CONTENT_CHECKLIST.md), [integrations](docs/INTEGRATIONS.md) and review screenshots |
 
 ## Local development
 
@@ -14,15 +39,25 @@ npm ci
 npm run dev
 ```
 
-Run `npm run build` to write the production bundle to `frontend/dist/` and `npm run preview` to check it locally.
+To check the production bundle, run `npm run build` and `npm run preview` from `frontend/`. Vite writes the bundle to `frontend/dist/`.
 
-## Vercel production settings
+## Vercel review configuration
 
-Use `main` as the production branch. Set the root directory to `frontend`, choose Vite, install with `npm ci`, build with `npm run build`, and use `dist` as the output directory. The app uses Home section links and requires no SPA rewrite or environment variables.
+When publication is approved, import the GitHub repository in Vercel and use these project settings. [Vercel’s Vite deployment guide](https://vercel.com/docs/frameworks/frontend/vite#using-vite-to-make-spas)
 
-The review HTML and response headers currently request `noindex, nofollow`. Remove those directives once public indexing is approved.
+| Setting | Value |
+| --- | --- |
+| Production Branch | `main` |
+| Root Directory | `frontend` |
+| Framework Preset | Vite |
+| Install Command | `npm ci` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Environment variables | None required |
 
-See the [design system](docs/DESIGN_SYSTEM.md) for colors, typography and Home layout details.
+The [Vercel configuration](frontend/vercel.json) serves the app for direct page URLs. The app renders its branded 404 for unknown URLs reached through the SPA fallback. Those rewritten responses can carry HTTP 200.
+
+During review, the HTML robots meta tag and Vercel’s `X-Robots-Tag` header request `noindex, nofollow`. The robots file allows crawlers to read those directives. Remove both directives when public indexing is approved. Keep local environment files, credentials, build output and Vercel project metadata out of Git.
 
 ## Home page screenshots
 

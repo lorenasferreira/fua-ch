@@ -1,0 +1,133 @@
+.intro, .notFound { min-width: 0; }
+.label { font-size: .875rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; margin-bottom: 1rem; }
+.intro h1, .notFound h1 { font-size: clamp(3.15rem, 7.5vw, 7.5rem); max-width: 12ch; overflow-wrap: anywhere; }
+.lead { max-width: 35rem; margin-top: 1.35rem; font-weight: 550; font-size: clamp(1.06rem, 1.7vw, 1.32rem); }
+.intro a, .notFound a { margin-top: 1.5rem; }
+.aboutHeading, .eventsPage, .involvedLayout, .donateLayout, .contact, .notFound { padding-block: clamp(3.5rem, 8vw, 7.5rem); }
+.aboutHero, .involved, .donate, .notFound { overflow: hidden; }
+.aboutHero { background: var(--pink); border-radius: 0 0 54% 46% / 0 0 2.5rem 1.6rem; }
+.aboutHeading { position: relative; }
+.aboutHeading .intro { position: relative; z-index: 1; }
+.aboutRays { right: 3%; bottom: 24%; font-size: clamp(1.6rem, 4.4vw, 4.8rem); transform: rotate(19deg); }
+.aboutBody { padding-block: clamp(2.8rem, 6vw, 5rem); }
+.aboutBody h2, .agenda h2, .donationPanel h2, .contactPanel h2 { font-size: clamp(2.15rem, 4.2vw, 4rem); }
+.purpose { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.75rem, 5vw, 5rem); }
+.purpose p, .team p { max-width: 36rem; margin-top: .75rem; }
+.values, .team { margin-top: clamp(2.25rem, 6vw, 4.5rem); padding-top: 1.8rem; border-top: 1px solid var(--line); }
+.team { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem clamp(1.75rem, 5vw, 5rem); }
+.team > h2 { grid-column: 1 / -1; }
+
+.agenda { margin: clamp(2.3rem, 6vw, 5rem) 0 1.5rem; background: var(--green); color: var(--cream); border-radius: 1.6rem 1.6rem 3rem 1.6rem; padding: clamp(1.75rem, 5vw, 4.5rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+
+
+.involved { background: var(--yellow); border-radius: 0 0 47% 53% / 0 0 2rem 2.6rem; }
+.involvedLayout, .donateLayout, .contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.involvedLayout h1, .donateLayout h1, .contact h1 { font-size: clamp(3rem, 6vw, 6.5rem); }
+
+.participationRow h3 { font-size: clamp(1.85rem, 3.7vw, 3rem); }
+.participationRow p { margin-top: .5rem; max-width: 30rem; }
+
+.donate { background: var(--green); color: var(--cream); }
+.donationPanel, .contactPanel { position: relative; min-width: 0; padding: clamp(1.7rem, 4.6vw, 3.8rem); background: var(--cream); color: var(--green); border-radius: 2rem 4rem 2rem 2rem; }
+.donationPanel p, .contactPanel p, .contactPanel a { margin-top: 1rem; }
+.contactPanel { background: var(--pink); padding-bottom: clamp(4.5rem, 9vw, 7rem); overflow: hidden; }
+.contactPanel p, .contactPanel a { position: relative; z-index: 1; overflow-wrap: anywhere; }
+.contactPanel a { max-width: 100%; }
+.contactRays { right: .8rem; bottom: 0; transform: rotate(-35deg); opacity: .35; }
+.location { font-weight: 750; }
+
+@media (max-width: 820px) {
+  .involvedLayout, .donateLayout, .contact, .team { grid-template-columns: 1fr; }
+  .aboutRays { opacity: .3; bottom: 12%; }
+}
+
+@media (max-width: 590px) {
+  .purpose { grid-template-columns: 1fr; }
+  .aboutHero, .involved { border-bottom-left-radius: 50% 1rem; border-bottom-right-radius: 50% 1rem; }
+}
+
+.pillarGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem clamp(1.5rem, 4vw, 4rem);
+  margin-top: 1.25rem;
+}
+.pillarGrid p { margin-top: .65rem; }
+.foundersPhoto { align-self: start; overflow: hidden; border-radius: 2rem 4rem 2rem 2rem; }
+.foundersPhoto img { width: 100%; height: auto; }
+.bios { display: grid; gap: 1.65rem; }
+.team .role { font-weight: 750; margin-top: .25rem; }
+
+.involvedLayout, .donateLayout, .agenda { align-items: start; }
+.participationContent h2 { font-size: clamp(2.15rem, 4.2vw, 4rem); }
+.involvedRows > h2 { margin-bottom: 1.25rem; }
+.participationRow { padding-block: 1.25rem; border-top: 1px solid var(--green-line); }
+.participationRow a { display: inline-block; margin-top: .55rem; font-weight: 750; text-decoration: underline; text-underline-offset: .2em; }
+.participationContent {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4.5rem);
+  max-width: 64rem;
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+.participationContent > section + section { padding-top: 1.75rem; border-top: 1px solid var(--line); }
+.participationRow:last-child { padding-bottom: 0; }
+.participationContent > section > p { margin-block: .85rem; }
+.participationContent ul { padding-inline-start: 1.3rem; }
+.participationContent .button { margin-top: .55rem; }
+
+.agendaHeader { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.5rem; }
+.agendaHeader h2 { overflow-wrap: anywhere; }
+.agenda .button { background: var(--yellow); color: var(--green); border-color: var(--yellow); }
+.agenda .button-outline { background: transparent; color: var(--cream); border-color: var(--cream); }
+.agenda .button:hover { background: var(--cream); color: var(--green); border-color: var(--cream); }
+.calendarLinks { display: grid; justify-items: center; gap: .65rem; margin-top: 1.25rem; text-align: center; }
+.calendarLinks > span { font-size: .9rem; font-weight: 750; }
+.calendarActions { display: flex; justify-content: center; flex-wrap: wrap; gap: .65rem; }
+.lumaFrame { display: block; width: 100%; height: 31rem; border: 0; border-radius: .85rem; background: var(--cream); }
+.formMount { width: 100%; max-width: 580px; margin-inline: auto; }
+
+.socialLinks { display: flex; flex-wrap: wrap; gap: .15rem 1rem; margin: .6rem 0 0; padding: 0; list-style: none; }
+.socialLinks a { display: inline-flex; align-items: center; gap: .35rem; min-height: 2rem; margin: 0; font-size: .8rem; font-weight: 750; }
+.socialLinks a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.socialLinks svg { width: 1.15rem; height: 1.15rem; flex: none; }
+
+@media (max-width: 680px) {
+  .pillarGrid { grid-template-columns: 1fr; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .foundersPhoto img { transition: transform var(--motion-photo-duration) var(--motion-ease-out); }
+  .foundersPhoto:hover img { transform: translateY(-.2rem) scale(1.035); }
+}
+
+.editorialImage { overflow: hidden; border-radius: 1.4rem 2.6rem 1.4rem 1.4rem; }
+.editorialImage img { width: 100%; height: auto; aspect-ratio: 1.55; object-fit: cover; }
+.pillarCard { min-width: 0; }
+.pillarCard .editorialImage { margin-bottom: 1rem; }
+.pillarCard h3 { overflow-wrap: anywhere; }
+.eventsHeading { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 1.5rem clamp(2rem, 6vw, 6rem); }
+.donateIntro .editorialImage { margin-top: clamp(1.5rem, 4vw, 3rem); }
+
+.integrationDialog {
+  width: min(43rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: clamp(1.2rem, 4vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--cream);
+  color: var(--green);
+  overscroll-behavior: contain;
+}
+.integrationDialog::backdrop { background: var(--backdrop); }
+.integrationDialog > form { display: flex; justify-content: end; margin-bottom: .75rem; }
+.integrationDialog > h2 { font-size: clamp(2.1rem, 5vw, 3.55rem); margin-bottom: 1rem; overflow-wrap: anywhere; }
+:global(body:has(dialog[open])) { overflow: hidden; }
+@media (max-width: 680px) {
+  .eventsHeading { grid-template-columns: 1fr; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .editorialImage img { transition: transform var(--motion-photo-duration) var(--motion-ease-out); }
+  .editorialImage:hover img { transform: scale(1.035); }
+}
+
+.donationEmbed button { margin-top: .85rem; }

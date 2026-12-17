@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { languages } from './i18n'
+import { LanguagePicker } from './LanguagePicker'
 import logo from './assets/fua-logo.png'
-import { events, navigation, publicDetails, routes, waysToJoin } from './content'
+import { luma, navigation, publicDetails, routes } from './content'
+import { IntegrationAction, SocialLinks } from './Integrations'
 import styles from './Homepage.module.css'
 
 const imagePath = (name) => import.meta.env.BASE_URL + 'images/' + name
@@ -24,11 +25,25 @@ function Brand({ footer = false }) {
   )
 }
 
-export function Header({ page }) {
-  const { t, i18n } = useTranslation()
+export function Header({ page, ref }) {
+  const { t } = useTranslation()
   const [expanded, setExpanded] = useState(false)
+  const [scrollingDown, setScrollingDown] = useState(false)
   const toggle = useRef(null)
   const nav = useRef(null)
+
+  useEffect(() => {
+    let previous = Math.max(0, window.scrollY)
+    function onScroll() {
+      const next = Math.max(0, window.scrollY)
+      if (next < 80 || Math.abs(next - previous) >= 5) {
+        setScrollingDown(next >= 80 && next > previous)
+        previous = next
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     const desktop = window.matchMedia('(width > 920px)')
@@ -63,7 +78,7 @@ export function Header({ page }) {
   }, [expanded])
 
   return (
-    <header id="home" tabIndex={-1} className={styles.header}>
+    <header ref={ref} className={styles.header} data-hidden={scrollingDown && !expanded}>
       <a className={styles.skip} href="#main">{t('nav.skip')}</a>
       <div className={`wrap ${styles.headerInner}`}>
         <Brand />
@@ -77,13 +92,7 @@ export function Header({ page }) {
           }}>
           {navigation.map((id) => <a key={id} href={routes[id]} aria-current={page === id ? 'page' : undefined}>{t(`nav.${id}`)}</a>)}
           <a href={routes.donate} aria-current={page === 'donate' ? 'page' : undefined} className={`button ${styles.donateNav}`}>{t('nav.donate')} <Arrow diagonal /></a>
-          <div className={styles.languageControl}>
-            <span aria-hidden="true" className={styles.languageIcon} />
-            <select className={styles.language} aria-label={t('nav.language')} value={i18n.resolvedLanguage}
-              onChange={(event) => i18n.changeLanguage(event.target.value)}>
-              {languages.map(({ code, name }) => <option key={code} value={code} lang={code}>{name}</option>)}
-            </select>
-          </div>
+          <LanguagePicker />
         </nav>
       </div>
     </header>
@@ -93,20 +102,22 @@ export function Header({ page }) {
 function Hero() {
   const { t } = useTranslation()
   return (
-    <section className={`wrap ${styles.hero}`} aria-labelledby="hero-title">
+    <section className={`wrap ${styles.hero}`} aria-labelledby="hero-title" data-reveal>
       <div className={styles.heroCopy}>
         <p className={styles.eyebrow}><span className={styles.dot} /> {t('hero.label')}</p>
         <h1 id="hero-title"><span>{t('hero.first')}</span>{' '}<span>{t('hero.second')}</span>{' '}<span>{t('hero.third')}</span></h1>
         <p className={styles.intro}>{t('meta.description')}</p>
         <div className={styles.actions}>
           <a href={routes['get-involved']} className="button">{t('hero.join')} <Arrow /></a>
-          <a href={routes.events} className="button button-outline">{t('hero.events')} <Arrow diagonal /></a>
+          <IntegrationAction provider="events" className="button button-outline">{t('hero.events')} <Arrow diagonal /></IntegrationAction>
         </div>
       </div>
       <figure className={styles.heroFigure}>
         <div className={styles.heroFrame}>
-          <img src={imagePath('community-hero.webp')} width="1120" height="840" fetchPriority="high"
-            alt={t('hero.alt')} />
+          <div className={styles.heroPhoto}>
+            <img src={imagePath('community-hero.webp')} width="1120" height="840" fetchPriority="high"
+              alt={t('hero.alt')} />
+          </div>
           <Rays className={styles.heroRays} />
         </div>
       </figure>
@@ -117,18 +128,15 @@ function Hero() {
 function About() {
   const { t } = useTranslation()
   return (
-    <section id="about" tabIndex={-1} className={styles.about} aria-labelledby="about-title">
-      <div className={`wrap ${styles.aboutInner}`}>
+    <section id="about" className={styles.about} aria-labelledby="about-title">
+      <div className={`wrap ${styles.aboutInner}`} data-reveal>
         <div>
           <p className={styles.eyebrow}>{t('about.label')}</p>
           <h2 id="about-title">{t('about.first')} <br className={styles.desktopBreak} />{t('about.second')}</h2>
         </div>
         <div className={styles.aboutCopy}>
           <p>{t('about.intro')}</p>
-          <details>
-            <summary className={styles.textLink}>{t('about.more')} <Arrow /></summary>
-            <p className={styles.aboutDetails}>{t('about.details')}</p>
-          </details>
+          <a href={routes.about} className={styles.textLink}>{t('about.more')} <Arrow /></a>
         </div>
         <Rays className={styles.aboutRays} />
       </div>
@@ -136,55 +144,64 @@ function About() {
   )
 }
 
-function EventCard({ event, onView }) {
-  const { t } = useTranslation()
-  return (
-    <article className={styles.eventCard}>
-      <div className={styles.eventImage}>
-        <img src={imagePath(event.image)} width="680" height="454" loading="lazy" decoding="async" alt="" />
-        <span className={styles.category} data-color={event.color}>{t(`events.${event.id}.category`)}</span>
-      </div>
-      <h3>{t(`events.${event.id}.title`)}</h3>
-      <p>{t('events.date')}</p>
-      <a href={`#${event.id}`} aria-haspopup="dialog" onClick={(click) => {
-        if (click.button !== 0 || click.metaKey || click.ctrlKey || click.shiftKey || click.altKey) return
-        click.preventDefault()
-        onView(event, click.currentTarget)
-      }} className={styles.textLink} aria-label={t('events.viewNamed', { title: t(`events.${event.id}.title`) })}>{t('events.view')} <Arrow diagonal /></a>
-    </article>
-  )
-}
+const homeEventPhotos = ['community-table.webp', 'making-together.webp', 'many-voices.webp']
 
-function Events({ onView }) {
-  const { t } = useTranslation()
+function Events() {
+  const { t, i18n } = useTranslation()
+  const date = new Intl.DateTimeFormat(i18n.resolvedLanguage === 'de' ? 'de-CH' : 'en-CH', {
+    dateStyle: 'long', timeZone: 'Europe/Zurich',
+  }).format(new Date(luma.eventStart))
+
   return (
-    <section id="events" tabIndex={-1} className={`wrap ${styles.events}`} aria-labelledby="events-title">
-      <div className={styles.sectionHead}>
+    <section id="events" className={`wrap ${styles.events}`} aria-labelledby="events-title">
+      <div className={styles.sectionHead} data-reveal>
         <div>
           <p className={styles.eyebrow}><span className={styles.dot} /> {t('events.label')}</p>
-          <h2 id="events-title">{t('events.title')}</h2>
+          <h2 id="events-title">{t('homeEvents.title')}</h2>
         </div>
-        <a href="#event-examples" className="button button-outline">{t('events.seeAll')} <Arrow /></a>
+        <a href={routes.events} className="button button-outline">{t('events.seeAll')} <Arrow /></a>
       </div>
-      <div id="event-examples" tabIndex={-1} className={styles.eventGrid}>
-        {events.map((event) => <div key={event.id} id={event.id}><EventCard event={event} onView={onView} /></div>)}
+      <div className={styles.eventGrid}>
+        <article className={styles.eventCard} data-reveal>
+          <div className={styles.eventImage}>
+            <img src={imagePath(homeEventPhotos[0])} width="680" height="454" loading="lazy" decoding="async" alt="" />
+            <span className={styles.category}>{t('homeEvents.opening')}</span>
+          </div>
+          <h3 lang="en">{luma.eventTitle}</h3>
+          <p><time dateTime={luma.eventStart}>{date}</time></p>
+          <IntegrationAction provider="events" className={styles.textLink}>{t('homeEvents.view')} <Arrow diagonal /></IntegrationAction>
+        </article>
+        {homeEventPhotos.slice(1).map((photo) => (
+          <div key={photo} className={styles.eventCard} data-reveal>
+            <div className={styles.eventImage}>
+              <img src={imagePath(photo)} width="680" height="454" loading="lazy" decoding="async" alt="" />
+              <span className={styles.category} data-upcoming>{t('homeEvents.comingSoon')}</span>
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   )
 }
 
+const homeParticipation = {
+  community: routes['get-involved'],
+  volunteer: routes['get-involved'] + '#volunteer',
+  partner: routes['get-involved'] + '#partners',
+}
+
 function GetInvolved() {
   const { t } = useTranslation()
   return (
-    <section id="get-involved" tabIndex={-1} className={styles.involved} aria-labelledby="involved-title">
-      <div className={`wrap ${styles.involvedInner}`}>
+    <section id="get-involved" className={styles.involved} aria-labelledby="involved-title">
+      <div className={`wrap ${styles.involvedInner}`} data-reveal>
         <div>
           <p className={styles.eyebrow}>{t('hero.join')}</p>
           <h2 id="involved-title">{t('involved.first')} <br className={styles.desktopBreak} />{t('involved.second')}</h2>
         </div>
         <div className={styles.ways}>
-          {waysToJoin.map((id) => (
-            <a key={id} href={routes.contact} className={styles.way}>
+          {Object.entries(homeParticipation).map(([id, href]) => (
+            <a key={id} href={href} className={styles.way}>
               <div><h3>{t(`involved.${id}.title`)}</h3><p>{t(`involved.${id}.description`)}</p></div>
               <span className={styles.wayArrow}><Arrow diagonal /></span>
             </a>
@@ -198,22 +215,22 @@ function GetInvolved() {
 function Donation() {
   const { t } = useTranslation()
   return (
-    <section className={styles.donation} id="donate" tabIndex={-1} aria-labelledby="donation-title">
-      <div className={`wrap ${styles.donationInner}`}>
+    <section className={styles.donation} id="donate" aria-labelledby="donation-title">
+      <div className={`wrap ${styles.donationInner}`} data-reveal>
         <p className={styles.eyebrow}><span className={styles.dot} /> {t('donate.label')}</p>
         <h2 id="donation-title">{t('donate.title')}</h2>
         <p>{t('donate.description')}</p>
-        <a href={`mailto:${publicDetails.email}`} className="button button-yellow">{t('donate.learn')} <Arrow diagonal /></a>
+        <IntegrationAction provider="donate" className="button button-yellow">{t('nav.donate')} <Arrow diagonal /></IntegrationAction>
         <Rays className={styles.donationRays} />
       </div>
     </section>
   )
 }
 
-export function Footer({ page }) {
+export function Footer({ page, endRef }) {
   const { t } = useTranslation()
   return (
-    <footer id="contact" tabIndex={-1} className={styles.footer}>
+    <footer id="contact" className={styles.footer}>
       <div className={`wrap ${styles.footerGrid}`}>
         <div><Brand footer /><p className={styles.footerTagline}>{t('hero.first')} {t('hero.second')} {t('hero.third')}</p></div>
         <div>
@@ -226,55 +243,25 @@ export function Footer({ page }) {
         <div>
           <h2>{t('nav.contact')}</h2>
           <p>{t('footer.location')}</p>
-          {publicDetails.email && <a className={styles.footerEmail} href={`mailto:${publicDetails.email}`}>{publicDetails.email}</a>}
+          <a className={styles.footerEmail} href={`mailto:${publicDetails.email}`}>{publicDetails.email}</a>
+          <SocialLinks />
         </div>
       </div>
-      <div className={`wrap ${styles.footerBottom}`}>
-        <span>Fuá · {t('footer.location')}</span><a href="https://lorenaferreira.dev">{t('footer.credit', { name: 'Lorena Ferreira' })}</a>
+      <div ref={endRef} className={`wrap ${styles.footerBottom}`}>
+        <span>Fuá · {t('footer.location')}</span><a href="https://lorenaferreira.dev" target="_blank" rel="noopener noreferrer">{t('footer.credit', { name: 'Lorena Ferreira' })}</a>
       </div>
     </footer>
   )
 }
 
-function EventPreview({ event, onClose }) {
-  const { t } = useTranslation()
-  const dialog = useRef(null)
-
-  useEffect(() => {
-    if (event && !dialog.current.open) dialog.current.showModal()
-  }, [event])
-
-  return (
-    <dialog ref={dialog} className={styles.dialog} aria-labelledby="event-preview-title" onClose={onClose}>
-      {event && <>
-        <form method="dialog"><button autoFocus className="button button-outline">{t('nav.close')} <span aria-hidden="true">×</span></button></form>
-        <h2 id="event-preview-title">{t(`events.${event.id}.title`)}</h2>
-        <p className={styles.eyebrow}>{t(`events.${event.id}.category`)}</p>
-        <p>{t(`events.${event.id}.description`)}</p>
-        <p>{t('events.date')}</p>
-      </>}
-    </dialog>
-  )
-}
-
 export function Homepage() {
-  const [preview, setPreview] = useState(null)
-  const trigger = useRef(null)
-
   return (
     <>
       <Hero />
       <About />
-      <Events onView={(event, link) => {
-        trigger.current = link
-        setPreview(event)
-      }} />
+      <Events />
       <GetInvolved />
       <Donation />
-      <EventPreview event={preview} onClose={() => {
-        setPreview(null)
-        trigger.current?.focus()
-      }} />
     </>
   )
 }
